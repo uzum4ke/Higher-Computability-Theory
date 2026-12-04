@@ -392,10 +392,11 @@ code gives the familiar complete computably enumerable set. Now pair
 that same code with each natural number in turn and ask whether the
 program returns at every one of those inputs. A positive answer
 means that for every coordinate there is some finite stage witnessing
-return there. In the same program numbering, this second diagonal
-is complete for $\Pi^0_2$, the class of numerical predicates given
+return there. The class $\Pi^0_2$ consists of numerical predicates given
 by a universal quantifier followed by an existential quantifier over
-a computable test. The two complexity levels thus arise from two
+a computable test. In the same program numbering, the second diagonal
+belongs to this class, and every predicate in it reduces to the diagonal
+by a total computable map. The two complexity levels thus arise from two
 observations of the same interpreter.
 
 \Cref{sec:higher-second-recursion} returns to self-reference. Given
@@ -488,6 +489,8 @@ exchanges its value, and it returns a formal derivation certifying
 its answer. Thus a question that began as one about the meaning of
 identity in type theory ends with a calculation that can be run on
 the original machine.
+
+\noindent\textbf{Use of AI-assisted tools.} Generative AI systems were used during the research and development of this manuscript for literature search, proof construction, and formatting. Responsibility for the mathematical content, arguments, and conclusions rests with the author.
 
 \section{Generalized automata and their higher category}
 \label{sec:foundations}
@@ -6391,6 +6394,8 @@ equals the identity precisely when $m(m)$ never halts. In particular
 the indices of correct readers in this example cannot even be
 enumerated, since such an enumeration would give a machine halting
 exactly on the complement of the diagonal halting set.
+\hyperref[par:identity-reader-indices]{Section~\ref*{subsec:search-diagonal}}
+determines the exact complexity of this index set for numerically coded finite tables.
 
 Write $I(L)$ for the quiver with two tagged vertices and edge object
 $L$, with every edge directed from the first vertex to the second.
@@ -9694,6 +9699,14 @@ The decision problem carried by the diagonal depends on the shape.
 An identity shape, for example, has contractible filler fibre at
 every compatible boundary, since its restriction map is an equivalence.
 
+For numerical sets $S,T\subseteq\mathbb N$, a \emph{many-one reduction}
+from $S$ to $T$ is a total computable map $r:\mathbb N\to\mathbb N$
+such that $z\in S$ exactly when $r(z)\in T$. A numerical set is in
+$\Pi^0_2$ if its membership predicate has the form
+$\forall n\,\exists t\,R(z,n,t)$ for some recursive predicate $R$.
+A set is \emph{many-one complete} for $\Pi^0_2$ if it belongs to this
+class and every set in the class many-one reduces to it.
+
 For an enumeration $e\mapsto W_e$ of predicates on numerical codes,
 a partial computable function $h$ is \emph{productive} for a
 predicate $B$ if, whenever $W_e\subseteq B$, the value $h(e)$ is
@@ -9755,6 +9768,33 @@ $W_e^\forall(e)=A^\forall(e)$. Applying that negation to the witness
 gives absurdity. Thus $e$ lies in the complement and outside
 $W_e^\forall$, uniformly in the supplied inclusion.
 \end{proof}
+
+\phantomsection\label{par:identity-reader-indices}
+\emph{Correct readers for identity coding.}
+In the unary table numbering of \cref{subsec:smn-classical}, let
+$I_{\mathrm{id}}$ be the set of indices of readers that return their
+input on every binary word, as required in \cref{subsec:code-effectivity}.
+Every such input is uniquely $\beta(n)$ for some $n\in\mathbb N$.
+The finite computation predicate $T_1$ and output extractor $u$ of
+\cref{cor:smn-t-predicate} give
+\[
+ p\in I_{\mathrm{id}}\quad\Longleftrightarrow\quad
+ \forall n\,\exists h\,\bigl(T_1(p,n,h)\land u(h)=n\bigr).
+\]
+The predicate in parentheses is primitive recursive, so
+$I_{\mathrm{id}}$ is in $\Pi^0_2$.
+
+To reduce totality to reader correctness, start with a unary table index
+$e$. Emit a reader that saves its input word $w$, simulates
+$\varphi_e^{(1)}(\beta^{-1}(w))$, and returns the saved word when the
+simulation halts. By \cref{thm:smn-classical} the emitted index $r(e)$
+is a total computable function of $e$.
+Thus $r(e)\in I_{\mathrm{id}}$ exactly when $\varphi_e^{(1)}$ is total.
+For each $p$, the same parameter theorem gives, uniformly in $p$, a unary
+index $e_p$ whose computation on $n$ is that of $p$ on $\langle p,n\rangle$.
+Hence $A^\forall(p)$ holds exactly when $r(e_p)\in I_{\mathrm{id}}$.
+By \cref{thm:search-diagonal}, $I_{\mathrm{id}}$ is many-one complete for $\Pi^0_2$.
+
 For Boolean streams the corresponding example uses the family over
 $n$ of first hits at or after $n$. A section gives recurrence.
 Conversely each supplied bound for a later hit determines the unique
@@ -13972,7 +14012,7 @@ Thus $\Pi_a$ is restriction along the pullback functor and preserves
 colimits, since presheaf colimits are objectwise. On native objects it is the native
 dependent product of \cref{subsec:asm-pi} by the slice Yoneda calculation of
 \cref{t:presented}. The slice exact-completion theorem identifies $(\Wex)_{/jQ}$ with
-$\Exreg((\W_A)_{/Q})$ \cite[Thm.~2.2, App.~A.3]{MaruyamaTripos}. Since the target slice is
+$\Exreg((\W_A)_{/Q})$ \cite[Thm.~4, App.~A.3]{MaruyamaTripos}. Since the target slice is
 closed under groupoid quotients, induction on generation proves the assertion for $a$.
 
 \item \textbf{Resolve the domain over a partitioned atlas.}
@@ -13984,8 +14024,9 @@ object is a finite limit in $\Wex$. A map to it specifies the faces
 of a $k$-simplex and their coherent identifications over $Y_P$.
 All the $T_k$ are partitioned over $P$.
 
-For $r=1$, \cref{fig:product-resolution} shows the resolution and the
-family whose sections we seek.
+For $r=1$, put $Z_P=Z\times_X P$ and $Z_k=Z\times_Y T_k$.
+\Cref{fig:product-resolution} shows the resolution and the family
+whose sections we seek.
 
 \begin{figure}[!htbp]
 \centering
@@ -13998,27 +14039,28 @@ family whose sections we seek.
  T_0\arrow[r,two heads]&Y_P
 \end{tikzcd}
 \caption[Finite resolution of a partitioned test]{\textbf{Finite resolution of a partitioned test.}
-Here $Z_P=Z\times_X P$ and $Z_k=Z\times_Y T_k$. The face maps together
-give covers $T_1\epi T_0\times_{Y_P}T_0$ and
-$T_2\epi M_2(T/Y_P)$, where $M_2(T/Y_P)$ records three compatible
-edges over $Y_P$. The resolution is semisimplicial. Restricting
+Here $Z_P=Z\times_X P$ and $Z_k=Z\times_Y T_k$. The matching object
+$M_2(T/Y_P)$ records three compatible edges over $Y_P$. The face maps
+together give covers $T_1\epi T_0\times_{Y_P}T_0$ and
+$T_2\epi M_2(T/Y_P)$. The resolution is semisimplicial. Restricting
 sections along its faces reverses the arrows.}
 \label{fig:product-resolution}
 \end{figure}
 
 \item \textbf{Recover the section space from the resolution.}
-For arbitrary finite $r$, finite semisimplicial descent
-\cite[App.~B.3, Lemma~16]{MaruyamaTripos} computes the product from
-the sections over the resolution.
+Write $\Delta_{\rm inj,\le m}$ for the category of the ordinals
+$[0],\ldots,[m]$ and order-preserving injections. Finite semisimplicial
+descent \cite[App.~B.4, Lemma~55]{MaruyamaTripos} computes the product
+from the sections over the resolution.
 \begin{equation}\label{eq:full-product-descent}
  (\Pi_f g)|_P\ \simeq \lim_{[k]\in\Delta_{\rm inj,\le m}}
  \Pi_{T_k/P}\bigl(Z\times_Y T_k\longrightarrow T_k\bigr).
 \end{equation}
-To see why degree $m$ suffices, pull the resolution back along any
-test $H\to P$. Its partial realization over $Y_H=H\times_XY$ is
-$(m-1)$-connected, in the convention
-$\tau^{Y_H}_{\le m-1}|T_{\le m,H}|=Y_H$.
-Write $T_{\bullet,H}$ and $Z_H$ for the pulled-back resolution and family.
+For any test $H\to P$, put $Y_H=H\times_XY$, $Z_H=Z\times_Y Y_H$,
+and $T_{k,H}=T_k\times_{Y_P}Y_H$. Write $|T_{\le m,H}|$ for the
+partial realization of this resolution over $Y_H$. The cited lemma gives
+$\tau^{Y_H}_{\le m-1}|T_{\le m,H}|\simeq Y_H$. Since $m=r+1$, its
+augmentation is $r$-connected.
 Orthogonality to the $r$-truncated map $Z_H\to Y_H$ gives
 \[
  \Map_{/Y_H}(Y_H,Z_H)
@@ -14298,7 +14340,7 @@ with
 The equivalence is natural in $X$. The hierarchy is cumulative and exhausts all maps in
 $\Whh$. Each level contains the identity of the terminal object and the relative diagonal
 of its classifier, and is closed under composition and dependent products
-\cite[Def.~1]{MaruyamaLanguage}.
+\cite[Def.~2.1]{MaruyamaLanguage}.
 \end{theorem}
 \begin{proof}
 We induct on the height of the fibres. At each height a weak family
@@ -14439,7 +14481,7 @@ Lemma~\ref{lem:full-small-closure} and Proposition~\ref{prop:full-small-pi}.\qed
 \begin{corollary}[Structure of the full-witness elementary model]
 \label{cor:full-elementary}
 At a represented port in spaces, $\Whh$ is a bounded exact elementary
-$\infty$-topos in the sense of \cite[Def.~1]{MaruyamaLanguage}.
+$\infty$-topos in the sense of \cite[Def.~2.1]{MaruyamaLanguage}.
 Its finite coproducts are disjoint and stable under pullback. In a
 slice over $\Gamma\in\Whh$ the universal displays are
 $\Gamma\times u^{\mathrm w}_{\kappa,n}$. At every such port the
@@ -14716,7 +14758,7 @@ $n$-truncated $f:Y\to X$ belongs to $\mathcal S_{\kappa,n}$ precisely when
 $\Delta_f\in\mathcal S_{\kappa,n-1}$ and every partitioned test
 $P\to X$ admits a partitioned cover $Q\onto P\times_XY$ for which
 every fibre of $|Q|\to|P|$ has cardinality $<\kappa$
-\cite[Def.~11]{MaruyamaTripos}. Write $u_{\kappa,n}$ for the universal
+\cite[Def.~29]{MaruyamaTripos}. Write $u_{\kappa,n}$ for the universal
 map. Write $JZ$ for the presentation of $Z$ with one fixed name.
 To test the diagonal bound, take $G=\bigoplus_{\kappa}C_2$ at the
 next size level and form $B(JG)$.
@@ -15857,8 +15899,11 @@ by \cref{thm:full-pi}. Thus its unit, generator and sum factorizations
 stay valid on all ambient tests, and ambient minimality applies.
 
 \begin{theorem}[The least dominance generated by the named Boolean]\label{thm:full-boolean-dominance}
-At the binary port take the one-member catalogue whose fibre is the named Boolean
-$2=1\amalg1$, in a universe containing the finite numeral families.
+At the binary port let $\mathbf2$ be the Boolean assembly with its two
+numerical names, and write $j\mathbf2$ for its full-witness regular Yoneda
+image. By \cref{cor:full-elementary}, $j\mathbf2\simeq1\amalg_{\Whh}1$.
+In a universe containing the finite numeral families, take the one-member
+catalogue with fibre $j\mathbf2$.
 \begin{enumerate}
 \item The least dominance obtained by the candidate intersection in $\Wsh$ has no
 partitioned atlas. Its base is outside $\Wex$.
@@ -15874,8 +15919,14 @@ against every internal candidate subobject in every bounded context.
 \leavevmode
 \begin{enumerate}[proofsteps]
 \item \textbf{Construct a uniformly bounded candidate in regular sheaves.}
-Work first in the regular sheaves, using the presheaf presentation
-of \cref{prop:full-presheaves}. For a code $x:jP\to U$ on a
+In the presheaf presentation of \cref{prop:full-presheaves}, the value
+of $j\mathbf2$ at a partitioned probe $P$ is $\Map_{\W_A}(P,\mathbf2)$.
+At the empty probe there is a single map. At the Boolean probe the two
+constant maps, the identity and interchange give all four maps.
+The ambient coproduct $1\amalg_{\Wsh}1$ is the constant two-element
+presheaf and has two sections at each of these probes.
+
+For a code $x:jP\to U$ on a
 partitioned parameter, let $E_x\to jP$ be its decoded family.
 Define a subpresheaf $C\into U$ by
 requiring one finite integer $b$ with
@@ -15884,8 +15935,10 @@ requiring one finite integer $b$ with
                    \text{for every }t:1\to jP .
 \]
 This is invariant under equivalence and restricts along every projective arrow. It
-therefore defines an ambient subobject. The unit and the constant Boolean satisfy it with
-bounds 1 and 2. To verify the sum law, let $x\in C(P)$ with bound $b$ and let $E_x\to C$
+therefore defines an ambient subobject. The unit satisfies this condition with
+bound $1$. The constant family with fibre $j\mathbf2$ satisfies it with
+bound $2$, since that fibre has two global points.
+To verify the sum law, let $x\in C(P)$ with bound $b$ and let $E_x\to C$
 give a family of members over it. The object $E_x$ lies in $\Wex$, since both $jP$ and the
 classified universal display do. Choose one partitioned atlas $jQ\epi E_x$. Evaluating the
 given family on $Q$ supplies a single finite bound $c$. Every global point of $E_x$ lifts
@@ -15905,8 +15958,8 @@ the generic sum on all partitioned parameters proves the ambient candidate law.
 The least ambient class $L_F$ consequently lies in $C$. If it had a partitioned atlas
 $jR\epi L_F$, the bound for the map $jR\to C$ would bound the component counts of
 \emph{every} globally classified fibre, because $1$ lifts through the atlas. For each
-external $d$, the finite product $2^d$ belongs to $L_F$ by iterating the dependent-sum law
-with constant fibre $2$, starting from the unit. It has $2^d$ global components by native
+external $d$, the finite product $(j\mathbf2)^d$ belongs to $L_F$ by iterating the dependent-sum law
+with constant fibre $j\mathbf2$, starting from the unit. It has $2^d$ global components by native
 full faithfulness. This contradicts one finite bound. The same argument applies if one
 adjoins the named finite-hit family and the two based endpoints of
 \eqref{eq:eff-loop-staircase}. Indeed, their global component counts are bounded uniformly
@@ -15945,7 +15998,7 @@ one and two.
 
 \item \textbf{Prove internal leastness by induction on cardinality.}
 For minimality let $C'\into U$ be any internal candidate containing unit and Boolean. Indexing two admitted types by the Boolean and applying the dependent-sum law gives their binary sum in the candidate. The arrow selecting their codes and membership over
-$2$ is the coproduct mediator in the parameter slice. Hence $C'$ contains $F(0)$ and
+$j\mathbf2$ is the coproduct mediator in the parameter slice. Hence $C'$ contains $F(0)$ and
 membership of $F(k)$ implies membership of $F(k+1)$ by adjoining a singleton. Pulling $C'$
 back along the size-to-code map gives a proposition-valued family on the named $N$.
 Dependent induction supplies membership uniformly for all $k$, with any parameters. The
@@ -16241,7 +16294,7 @@ $\Sigma,\Pi,\mathrm{Id}$, function extensionality, unit, empty and
 binary sums. Its cumulative univalent levels are those of
 \cref{thm:full-universes} for $\Whh$ and
 \cref{cor:completion-axioms} for $\Hh_A$.
-These levels satisfy Definition~1 of \cite{MaruyamaLanguage}. In the
+These levels satisfy Definition~2.1 of \cite{MaruyamaLanguage}. In the
 strict contextual presentation of that paper, localizing contexts
 recovers the chosen $\mathcal K$. A cofinal
 sequence of its realized classifiers can be presented by strict Tarski
@@ -16285,25 +16338,26 @@ bookkeeping of \cite[\S\S1.2, 2.2]{StefanichExact}. Indeed, iterating
 closure under groupoid realizations through the countable ordinals
 preserves a set of representatives: the regular sheaves have small
 mapping spaces, and the countably many degrees of any new groupoid
-occur below a common countable ordinal. Theorem~2.1 of
+occur below a common countable ordinal. Theorem~2.4 of
 \cite{MaruyamaLanguage} now supplies one strict contextual model $M$
 with localization $LM\simeq\mathcal K$.
 
 \item \textbf{Build a cofinal tower with exact decoding.}
-To retain the actual classifiers, take a cofinal increasing sequence
-of levels $\lambda_i$. Recursively enlarge the next level to contain
+For a level $\lambda$, write $u_\lambda:\widetilde U_\lambda\to U_\lambda$
+for its realized classifier. Take a cofinal increasing sequence of
+levels $\lambda_i$. Recursively enlarge the next level to contain
 both $u_{\lambda_i}$ and $U_{\lambda_i}\to1$, using exhaustion, and
-to dominate the next size and height in the enumeration. Write $V_i$
-and $E_i$ for the strict code type and decoder presenting
-$u_{\lambda_i}$. Proposition~4 of \cite{MaruyamaLanguage} realizes
+to dominate the next size and height in the enumeration.
+Proposition~5.2 of \cite{MaruyamaLanguage} realizes
 a specified closed classifier in this same $M$ with exact codes for
 any given finite list of types it classifies. Its construction takes
 an ambient strict code together with evidence that it belongs to the
 chosen classifier, and decodes its first projection. Thus the closure
 proof supplies the second field and the four decoding equations hold
-judgmentally. Start with the empty list. At the next stage use exactly
-the previous closed type $V_i$ and the type $a:V_i\vdash E_i(a)$.
-Their codes are a point $v_i:V_{i+1}$ and a term
+judgmentally. Start at $\lambda_0$ with the empty list. At each stage
+$i$, write $V_i$ for the resulting strict code type and $E_i$ for its
+decoder. At stage $i+1$ prescribe exactly the closed type $V_i$ and
+the type $a:V_i\vdash E_i(a)$. Their codes are a point $v_i:V_{i+1}$ and a term
 $\ell_i(a):V_{i+1}$. Writing $\equiv$ for judgmental equality in
 this presentation, their decoding equations are
 \[
@@ -16324,8 +16378,9 @@ $E_j(\ell_{i+1,j}(v_i))\equiv V_i$ for $j\ge i+1$.
 
 For the simultaneous strict choice, form in the outer universe the
 set of finite marked chains in the chosen small presentation of $M$.
-For each chain, Proposition~4 supplies a further marking for the two
-listed types. The projection from such one-step extensions to chains
+Proposition~5.2 extends the empty chain by its empty-list case. It
+extends each nonempty chain by marking its last code type and decoder
+at the next level. The projection from such one-step extensions to chains
 is surjective. Set choice in the classical outer metatheory gives a section. Iterating this single section from
 the empty chain produces the tower. Countable dependent choice for
 this extension relation also suffices. A prescribed finite length needs
@@ -16346,7 +16401,7 @@ between retained telescopes and all their identity telescopes are
 retained. Every original context $\Gamma$ is equivalent to a retained
 one. Classify $\Gamma\to1$ in the cofinal tower and represent its
 classifying point by a closed term $a:V_i$ using the section argument
-of \cite[\S5.1, proof of Prop.~4]{MaruyamaLanguage}. The one-type
+of \cite[proof of Prop.~5.2]{MaruyamaLanguage}. The one-type
 telescope for $E_i(a)$ is equivalent to $\Gamma$. The inclusion is
 therefore a weak equivalence of contextual models in the sense of
 that paper. Its localization presents the chosen $\mathcal K$.\qedhere
@@ -16360,7 +16415,7 @@ decode to the same family: over its specified identity equivalence
 the space of comparisons is contractible by univalence. This gives
 coherent comparisons on codes. The interpretation of any particular
 closed level as a marked universe is also
-\cite[\S5, Cor.~1]{MaruyamaLanguage}. \Cref{prop:real-sphere} gives the sphere obstruction in both completions at any represented port in spaces.
+\cite[Cor.~5.5]{MaruyamaLanguage}. \Cref{prop:real-sphere} gives the sphere obstruction in both completions at any represented port in spaces.
 
 \Cref{thm:real-induction} gives dependent numerical computation into every bounded family,
 including higher identity families. With Tarski codes the eliminator
@@ -16728,28 +16783,35 @@ inequivalent. The bounded comparison retains both presentations.
 \subsection{Programs on atlases and their overlaps}
 \label{subsec:eff-atlas-tracking}
 Take partitioned atlases $q_X:P_X\onto X$ and $q_Y:P_Y\onto Y$ in
-$\Heff$. The carrier of $P_X$ is an ordinary set and each element $p$
-has a specified numerical name $\nu_X(p)$. Several elements may share
-one name. Write $\Gamma X=\Map_{\Heff}(1,X)$ for the space of global
-points. Full faithfulness on assemblies identifies $\Gamma P_X$ with
+$\Heff$. The carriers $|P_X|$ and $|P_Y|$ are ordinary sets. Write
+$\nu_X(p)$ and $\nu_Y(p')$ for the specified numerical names of
+$p\in|P_X|$ and $p'\in|P_Y|$. Several elements may share one name.
+For any $Z\in\Heff$ write $\Gamma Z=\Map_{\Heff}(1,Z)$ for its space
+of global points. Full faithfulness on assemblies identifies $\Gamma P_X$ with
 the discrete carrier $|P_X|$. The terminal object is partitioned and
 projective by \cref{subsec:eff-working-universes}, so $\Gamma q_X$
-meets every component. A native presentation of $\Gamma X$ is therefore
-given by the full witness spaces
+meets every component. For $x:\Gamma X$ and $m:\mathbb N$, the full
+witness space of $m$ at $x$ is
 \begin{equation}\label{eq:eff-atlas-witness}
  W_X(x,m)=\sum_{p:|P_X|}(\nu_X(p)=m)\times(\Gamma q_X(p)=x).
 \end{equation}
-The projection of the total witness space to $\Gamma X$ covers it.
+For $y:\Gamma Y$, define $W_Y(y,m)$ by the same formula using $q_Y$ and
+$\nu_Y$. These witness spaces give native presentations of the two spaces
+of global points. For $X$, the projection of the total witness space to
+$\Gamma X$ covers it.
 In fact that total space is equivalent to $|P_X|$ by contraction of
 the two based path sums. Its fibres retain the identifications with
 the point named by $p$.
 
 \begin{theorem}[Uniform tracking on a partitioned atlas]
 \label{thm:eff-atlas-tracker}
-For every $f:X\to Y$ and the given atlases, one native binary program
-tracks $\Gamma f$ on \eqref{eq:eff-atlas-witness}, with a lift on the
-whole witness space. Its action on matching paths likewise has a tracker
-on partitioned atlases of the overlaps.
+Each $f:X\to Y$ admits an atlas lift $h:P_X\to P_Y$ together with
+a homotopy $\alpha:q_Yh\simeq f q_X$ and a single native binary program
+that sends each name $\nu_X(p)$ to $\nu_Y(hp)$. Given $x:\Gamma X$, $m:\mathbb N$
+and a witness $\xi:W_X(x,m)$, let $m'$ be the program's output on $m$.
+The lift $(h,\alpha)$ sends $\xi$ to a witness in $W_Y(\Gamma f(x),m')$,
+coherently in the input witness. The induced map on matching paths
+also has a tracker on partitioned atlases of the overlaps.
 \end{theorem}
 \begin{proof}
 \leavevmode
@@ -16801,6 +16863,17 @@ elimination, so act also on the identifications between witnesses.
 \qedhere
 \end{enumerate}
 \end{proof}
+
+For example, take $X=Y=BC_2$ with the one-vertex atlas $u:1\onto BC_2$
+of \cref{prop:eff-boolean-ua} on both sides. Write $b=\Gamma u(*)$
+for its basepoint and $m$ for the numerical name of the sole atlas
+element. By \eqref{eq:eff-atlas-witness} and effectiveness of $u$,
+\[
+ W_X(b,m)\simeq (b=b)_{\Gamma(BC_2)}\simeq\Gamma C_2\simeq\{0,1\}.
+\]
+For $f=\id_{BC_2}$ take $h=\id_1$ and $\alpha$ the reflexivity homotopy.
+The identity program returns the same name $m$ on both witnesses.
+Equation \eqref{eq:eff-witness-path} sends each loop to itself.
 
 The lift in \cref{thm:eff-atlas-tracker} keeps the source atlas fixed.
 Allowing a refinement gives another construction of the tracker and
@@ -16874,7 +16947,7 @@ Form this object over $V^2$ by taking the relative function object
 and imposing contractibility of the fibres of a map. Composition
 and inverse of equivalences give the groupoid $G_\bullet$. Its
 action groupoid on $E$ remembers an element of the source fibre.
-The construction of \cite[Theorem~2.4]{MaruyamaTripos} gives
+The construction of \cite[Theorem~8]{MaruyamaTripos} gives
 \[
           U=|G_\bullet|,\qquad
           \widetilde U=|E//G_\bullet|,\qquad u:\widetilde U\to U .
@@ -16909,7 +16982,7 @@ has \v Cech groupoid $G_\bullet$. Ambient univalence identifies its first overla
 space of fibre equivalences, and the Segal identities give the higher
 terms. The relative function objects used here agree with the ambient
 ones by the finite-height reconstruction theorem
-\cite[Theorems~2.3--2.4]{MaruyamaTripos}. Hence $U$ is the image
+\cite[Theorems~7--8]{MaruyamaTripos}. Hence $U$ is the image
 of $c$ and the pointed quotient is the pullback of the ambient universal
 family to that image. This proves univalence of $u$ by descent.
 Effectiveness of $j$ identifies its first overlap with $G_1$ and the
@@ -17803,14 +17876,14 @@ Brno, talk on joint work with M.~Anel and R.~Barton.
 \url{https://conference.math.muni.cz/ct2025/data/uploads/slides/awodey.pdf}.
 
 \bibitem{MaruyamaTripos}
-Y.~Maruyama, \emph{Higher Tripos Theory}, preprint, 2026.
-\href{https://arxiv.org/abs/2610.27163}{arXiv:2610.27163}.
+Y.~Maruyama, \emph{Higher Tripos Theory}, preprint, version~1, 2026.
+\href{https://arxiv.org/abs/2610.27163v1}{arXiv:2610.27163v1}.
 
 \bibitem{MaruyamaLanguage}
 Y.~Maruyama, \emph{Homotopy Type Theory and Elementary $\infty$-Toposes:
 Proof of the Internal Language Conjecture}, preprint, version~1,
 1 December 2026.
-\href{https://arxiv.org/abs/2612.00624}{arXiv:2612.00624}.
+\href{https://arxiv.org/abs/2612.00624v1}{arXiv:2612.00624v1}.
 
 \bibitem{JacobsCT}
 B.~Jacobs, \emph{Categorical Logic and Type Theory},
