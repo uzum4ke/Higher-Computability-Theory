@@ -136,213 +136,358 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A search problem for a higher machine can prescribe an input--output
-diagram, a partial execution on its boundary, and the identifications
-to be respected. Its solution is the space of coherent extensions.
-In an $\infty$-topos we construct the homotopical dominance generated
-by a presentation of these solution spaces. Dependent summation
-composes searches, and homotopy pullback cuts their histories at a
-typed interface. A symmetry relation can obstruct a solution even
-when every pointwise history space is connected.
+What should count as a higher-categorical Turing machine?
+Voevodsky's univalent foundations give identity in type theory a
+homotopical interpretation. Higher-dimensional rewriting treats
+relations between derivations as higher cells. At the level of
+machines, this perspective leads us to ask how the runs of a single
+program fit together when its inputs and prescribed outputs vary
+over a space.
 
-Internal transducers and writable memory supply the execution
-families. At the point shape, the marked clock recovers first-return
-trace, split deterministic finite-hit search, and ordinary multitape
-Turing execution on components. Descriptions, universal evaluation,
-and specialization admit coherent observations at other shapes.
-Successful witnesses of a tree search decompose by finite branch
-length. Paths between branches match successive answers and identify
-their continuations after transport. At a marked clock the primitive
-solutions decompose by coherent time profiles. The countable numerical
-diagonal of first return is $\Pi^0_2$-complete and has productive
-complement relative to its own enumeration.
-The native recursion construction gives one fixed program for all
-functorial observations of its graph.
+We develop a model of computation from a higher-categorical form of
+Mealy morphisms between internal categories. Coupling the resulting
+machines to writable tapes recovers ordinary multitape Turing
+computation on connected components. The model also lets us study
+whole spaces of coherent executions. In this setting we extend the
+$s$--$m$--$n$ theorem and Kleene's second recursion theorem, and
+compare halting on a single input with halting throughout a countable
+family of inputs.
 
-Dependent sequencing gives search-valued application and tracking.
-Diagram programs give typed partial combinatory algebras.
-Assemblies retain coherent realization witnesses on the image of
-the realizable diagrams. The binary point recovers the classical
-parameter and recursion theorems and Kleene's first model. Taking
-witness support and then components of carriers and names recovers its
-ordinary assemblies.
-At a represented program port in spaces, the finite-height part of the
-full-witness exact completion inside the regular sheaves is an elementary
-$\infty$-topos in Maruyama's universe-based sense. Partitioned spaces of names give dependent products
-and cumulative univalent classifiers for quotient families.
-Its zero-types contain the homotopy category of small spaces and
-have no subobject classifier. Descent along witness support gives a
-second model whose zero-types at the public binary port recover
-Hyland's effective topos.
-
-In the full-witness binary model, finite hit and the based endpoint
-with solution space $BC_2$ generate an $H$-semidecidability classifier.
-Its members have Rosolini-semidecidable support and, over that support,
-are locally classifying spaces of finite $2$-groups. On propositions
-this gives exactly Rosolini finite hit. In either binary model,
-adjoining countable first return to finite hit gives a least dominance
-whose numerical extensions are precisely the $\Pi^0_2$ sets.
-Both bounded models interpret univalent type theory and dependent
-induction on the named naturals. At the binary port every internal
-numerical function merely has a program index. Products indexed by the named naturals
-commute with finite truncation. Boolean transport computes by
-exclusive-or, with certified bit extraction from syntax. Both bounded
-models fail the unrestricted homotopy $2$-sphere eliminator.
+At represented program ports in spaces, we construct two bounded
+elementary $\infty$-toposes of realizability in Maruyama's
+universe-based sense. At the binary port, the category of internal
+sets in the supported model is equivalent to Hyland's effective
+topos. We study the univalent internal languages of these models and
+show how their numerical functions are represented by programs.
 \end{abstract}
 {\small\tableofcontents}
 \clearpage
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-Consider the identity program on a space $Y$. Given inputs $b:L\to Y$
-and prescribed outputs $c:L\to Y$, a coherent execution is a homotopy
-$b\simeq c$. For $L=Y=K(\mathbb Z,2)$, take $b$ to be the identity
-and $c$ the constant basepoint. Every pointwise history space is
-connected, yet a solution would contract $Y$. With both diagrams
-constant, the same instruction instead has solution space
-$K(\mathbb Z,1)$ (\cref{prop:search-id}). At a finite symmetry
-presentation one can compute a whole solution groupoid from finite
-group tables (\cref{prop:search-groupcode}).
 
-We use \emph{higher computability theory} to study computations with
-spaces of coherent executions. Here \emph{higher} refers to the paths
-between executions and their higher identifications.\footnote{The term
-also has an established use in the study of hyperarithmetic sets and
-$\alpha$-recursion. See Sacks~\cite{SacksHigherRecursion}.}
-The same extension question can be asked of any execution family.
-Given a family
-$u:E\to B$, a diagram $b:L\to B$, and a partial execution
-$a:K\to E$ over its restriction along $i:K\to L$, what is the
-space of ways to extend $a$ over $b$? The answer is the fibre of
-\[
- E^L\longrightarrow E^K\times_{B^K}B^L .
-\]
-A point of this fibre is an extension, and a path between two
-extensions fixes the prescribed boundary. A subsequent search may
-depend on which extension the first search produces. This gives the dependent-sum
-law for the homotopical dominance of a search presentation
-(\cref{thm:search-substitution,thm:search-generation}). Which
-questions have finite descriptions belongs to the computational
-signature. A membership proof for a solution type does not supply
-a finite machine which signals its inhabitation.
+What should count as a higher-categorical Turing machine? One reason
+Turing's machine has had such reach is that its instructions can be
+written on the same kind of tape as its data. We can run a machine on
+an input, write down a description of that machine, and give the
+description to another machine to run~\cite{Turing}. This passage
+between a machine at work and a machine as data makes it possible to
+ask what machines can compute about one another. We would like to
+understand how much of this account carries over when the data on
+which a machine acts have paths and symmetries of their own.
 
-The theory of dominances treats compositional observable success
-through its admissible truth values \cite{RosoliniSearch,EscardoKnappSearch,SearchDominances}.
-For a catalogue with generated homotopical dominance, a family is
-\emph{$H$-semidecidable} when its display is classified by that
-dominance. A predicate is \emph{Rosolini-semidecidable} when its
-truth family is a pullback of the finite-hit classifier.
-At the binary port finite hit alone gives the Rosolini classifier in
-both bounded completions (\cref{prop:eff-hit,prop:full-rosolini}). For path-valued observations the $H$-classifier also
-records identification spaces. In particular a deterministic partial
-computation $p:X\rightharpoonup Y$ already has the endpoint family
-\[
- \mathcal H_p(x;y)=\sum_{d:D_p(x)}(o_p(d)=y),\qquad
- \sum_{y:Y}\mathcal H_p(x;y)\simeq D_p(x).
-\]
-For the identity at $y$ the first observation is $\Omega_yY$,
-and the second is terminal. Coherent search applies the same
-relative extension question to these families, including their
-transport in the inputs and outputs.
+Two developments give us reason to ask. In Voevodsky's univalent
+foundations, an equivalence of types gives an identification along
+which an element can be carried~\cite{HoTTBook}. For example,
+interchanging zero and one gives an identification of the type of
+bits with itself. Carrying a bit along that identification changes
+its value. In higher-dimensional rewriting, two derivations with the
+same endpoints can themselves be compared, and these comparisons can
+be composed and studied in their own right~\cite{GuiraudMalbos}.
+Both examples invite a question about machine computation. When
+related inputs are supplied to a program, what does it mean for the
+resulting runs to fit together? If a further computation uses one
+of those runs, what information should pass from the first
+computation to the second?
 
-\paragraph{Machines and recovery of finite search.}
-\Cref{sec:foundations} constructs transducers on internal Segal
-interfaces, starting with the free paths of a quiver.
-\Cref{sec:read-control} couples a controller and a writable memory
-at their read incidence. The higher tape uses the free commutative
-grouplike space on one displacement; its components give the integer
-line. In \cref{sec:execution}, coherent extension supplies the general
-search operation. Chronological histories and their marked exits give
-one of its presentations. The point observation of a returning
-route recovers the finite-return trace. For split deterministic
-execution the exact exit tests give a Boolean stream; a scan of a
-Boolean stream gives the converse realization
-(\cref{thm:search-clock}). Classical Turing execution follows by
-taking components in the discrete tape example.
+We use \emph{space} in the sense of a homotopy type. Two points can
+be joined by paths, and paths can themselves be related by higher
+paths. We work in an $\infty$-topos, a setting in which such spaces
+can vary in families and compatible local data can be glued. By
+\emph{higher computability} we mean the study of machines and their
+executions in this setting.\footnote{The term also has an established
+use in the study of hyperarithmetic sets and $\alpha$-recursion.
+See Sacks~\cite{SacksHigherRecursion}.}
 
-\paragraph{Programs, observations and fixed points.}
-\Cref{sec:machines-as-data} constructs universal families of coherent
-problems from machine records, coding conventions, and matching data.
-Its point evaluator has a finite multitape implementation in the
-binary presentation. \Cref{sec:higher-smn} identifies a coherent
-history of a residual program by cutting at its diagram of handoffs
-from the parameter printer. \Cref{sec:higher-enumeration} derives
-genericity for these searches and constructs an evaluator for
-dependent trees of chosen search problems. In \cref{sec:higher-normal-form}
-the space of successful leaves decomposes into the spaces of branches
-of each finite length. An identification of branches compares the
-remaining branches after transport along a path between the selected
-answers. Within a marked clock query,
-a solution is reconstructed from its time profile and compatible exact-time histories. A
-point has one clock time. An infinite diagram can have an unbounded
-profile. Accordingly \cref{sec:higher-halting} has both a countable
-$\Pi^0_2$-complete numerical diagonal and the c.e.-complete halting
-diagonal at the point. In \cref{sec:higher-second-recursion} the
-path in the semantic homotopy equalizer transports whole solution
-spaces for every shape. The original finite table numbering recovers
-Kleene's equation \cite{Turing,DeanNaibo}.
+\paragraph{From a transition to a machine with memory.}
+A Mealy machine reads an input, changes state, and emits an
+output~\cite{Mealy}. Suppose inputs are instructions with sources
+and targets. A machine can then read one instruction after another
+when their endpoints match. An interface that specifies these
+endpoints, its instructions, and how they compose is a category.
+When all these data live in our ambient $\infty$-topos, it is an
+\emph{internal category}. What is a stateful machine from one such
+interface to another?
 
-\paragraph{Application and realizability.}
-\Cref{sec:hpca} derives typed search-valued application from dependent
-sequencing and constructs represented application on diagram ports with
-restriction to prescribed boundaries. Freeing the output of diagram
-application recovers a subterminal domain, even when the prescribed
-output has a space of witnesses. \Cref{sec:higher-assemblies}
-compares arbitrary search-valued tracking, tracking with $n$-truncated
-solution types, and uniform program tracking on diagram ports. A pointwise
-cover of values need not cover all their diagrams. Its actual
-image supplies the carrier of coherently realizable diagrams, and
-each supported value and name retains its full solution space.
-The point restriction and ordinary reflection yield assemblies
-over Kleene's first partial combinatory algebra.
+\Cref{sec:foundations} builds on Par\'e's Mealy morphisms of enriched
+categories~\cite{Pare}. The construction for internal categories is
+guided by their description as monads in the $(\infty,2)$-category
+of spans~\cite{HaugsengSpans}. Three features of that description
+have a direct machine interpretation. First, the states form a
+\emph{span}: each state has an input context and an output context,
+and a transition must respect both. Second, the monad structure
+expresses identities and composition. Processing an empty instruction
+leaves the state alone, and processing two successive instructions
+agrees with processing their composite. Third, the comparison has a
+direction. We choose it so that when the input context already
+determines the state, an input arrow is sent to an output arrow in
+the same direction. This is the colax orientation of a Mealy
+morphism. It recovers internal functors as the total stateless
+machines.
 
-The deterministic domain and the existence of a uniform tracker in
-\eqref{eq:asm-hom} are propositions. The lift of that tracker acts on
-each realization space $R(x,a)$ and its paths. At a represented port
-in spaces, \cref{subsec:full-regular-site} uses the partitioned
-assembly with carrier $\sum_{x,a}R(x,a)$ as an atlas. Its name is the
-given $a$, in its original space of names. These atlases identify the
-regular sheaves and give dependent products on the bounded
-full-witness exact completion $\Whh$. In \cref{thm:full-universes}
-the same atlases classify quotient families through their coherent
-overlaps. On a common-name probe with carrier $T$, a completed
-zero-type can still recover $[T,Z]$. The basepoint image of $BG$
-shows why the zero-types have no single truth classifier
-(\cref{cor:full-homotopy-zero,cor:full-zero-no-truth}).
+The stateless case also tells us how to compare two machines. Imagine
+two functors that send a single input object to the two ends of an
+output arrow. That arrow is already a natural transformation between
+them. A map of state spaces over the interfaces can express agreement
+of output contexts, but it has nowhere to put this arrow. We therefore
+define a \emph{simulation} to include an output arrow as well as a
+comparison of states. Comparing and then taking a step must agree
+with taking the step and then comparing, coherently through
+composition. These simulations give the two-dimensional arrows
+between transducers. On total stateless machines they recover exactly
+the internal natural transformations between internal functors,
+including the higher identifications between transformations
+(\cref{thm:stateless}).
 
-Imposing descent along the witness-support units instead gives
-$\Hh_A$. Its recognition uses the components of the program port
-(\cref{t:site,t:point}). At the public binary port its zero-types
-are the effective topos. \Cref{thm:relatively-bounded-slices}
-also treats relative height over a completed parameter for this
-supported model.
+A finite controller can remember which state it is in. A Turing
+machine also has a store whose contents can grow as the computation
+proceeds. The distinction is visible in a single table lookup. The
+controller sees only the symbols under the heads. The memory must
+carry out the requested writes and moves while keeping the other
+cells available for the next step. \Cref{sec:read-control} takes
+this division of work as the starting point for its read--control
+description. The controller is a Mealy transducer. The memory is
+better pictured as a database with an interface: its state determines
+what can be read, and the interface specifies which commands can be
+issued on that readout. We call this a \emph{Moore memory}. Its
+description as a transducer uses the chaotic groupoid of readouts,
+in which a comparison arrow is determined by its two endpoints.
+Coupling the machines means matching the controller's chosen command
+with the actual readout of the store on which it will act.
 
-\Cref{sec:effective-dominances} determines when the two
-semidecidability classifiers agree on predicates. For finite hit and
-the connected Boolean endpoint, \cref{thm:full-connected-dominance}
-constructs the least full-witness dominance and identifies its higher
-fibres. For the named Boolean alone the least internal class consists
-of locally finite inhabited types. The intersection of all candidates
-in the regular sheaves has no full-witness atlas
-(\cref{thm:full-boolean-dominance}). The countable return observation
-has a $\Pi^0_2$-complete numerical extension in either bounded
-model. Together with finite hit it generates a univalent dominance in
-each model whose numerical extensions are precisely the $\Pi^0_2$
-sets (\cref{cor:countable-h-predicate}).
+For a tape we must also choose a geometry for head movement. The
+integer line is the free abelian group on one displacement. We make
+the corresponding choice in spaces, taking the free commutative
+group object on one displacement. In spectral terms, this is the
+infinite loop space of the sphere spectrum~\cite{HA}. Its connected
+components are the integers. With discrete symbols, the finite-write
+construction recovers on components precisely a head at an integer
+position and a tape blank away from finitely many cells. Thus the
+ordinary tape can already be recognized before we ask how to run
+the machine.
 
-\Cref{sec:effective-extraction} interprets the univalent internal
-language of each completion. Ordinary partitioned atlases describe
-tracking in $\Heff$. In both binary models the endomorphisms of the
-named naturals are the total recursive functions, and every internal
-numerical function merely has a program index
-(\cref{prop:binary-numeric-functions,prop:internal-church-thesis}).
-For number-indexed products, \cref{prop:number-indexed-truncation}
-identifies the external choice used on the supported site.
-\Cref{thm:eff-syntax-compiler} extracts a native program and a
-certificate for each numeral from a derivation of a Boolean universe loop.
+\paragraph{Execution and search.}
+A transition tells us what happens once. How do we get from one
+transition to an execution with a result? In \cref{sec:execution}
+a step either produces an external output or passes a configuration
+back for another step. Following these continuations up to the first
+external output gives the \emph{finite-return trace}. More generally,
+we can connect a hidden output interface of a transducer back to its
+input and retain each route that emerges after finitely many internal
+exchanges. Putting interfaces side by side by disjoint union gives a
+symmetric monoidal $(\infty,2)$-category of partial transducers, in
+which this feedback satisfies the trace laws coherently on machines
+and simulations. Restricting the trace to configuration histories
+gives machine execution. For a deterministic multitape Turing
+machine, taking components recovers its partial transition rule,
+every finite history, and the domain and result of first halting
+(\cref{thm:turing}).
 
-\noindent\textbf{Use of AI-assisted tools.} Generative AI systems were used during the research and development of this manuscript. Responsibility for the mathematical content, arguments, and conclusions rests with the author.
+A second use of feedback occurs when individual typed instructions
+share vertices. A returned instruction must then match the next
+input at the updated state. The identification making that match is
+part of the history. The same finite-return operation also has an
+interaction interpretation. Give each interface a positive and a
+negative side so that two machines can exchange signals in both
+directions. Composition follows those signals across their common
+interface until one emerges. This realizes the $\mathrm{Int}$
+construction of Joyal, Street, and Verity~\cite{JSV} and connects
+the machine semantics with the geometry of interaction
+\cite{HaghverdiScott}.
 
+At a single input, a deterministic machine with a decidable choice
+between stopping and continuing can mark its first return by a $1$
+in a stream of bits. Conversely, a machine can scan a stream for
+its first $1$. This is the finite-hit observation underlying
+Rosolini semidecidability~\cite{RosoliniSearch,EscardoKnappSearch}.
+What should search mean when the observation concerns a whole
+diagram of inputs and prescribed outputs?
+
+Even the identity program gives a reason to ask. Let its inputs
+range over a circle and prescribe one fixed point of the circle
+as output. Since the program returns its input, witnessing agreement
+with the prescribed output amounts to giving a path to the fixed
+point. Such a path exists at each input separately. Choosing the
+paths continuously as the input varies would contract the circle.
+The program always returns, yet this observation of its returns has
+no coherent solution. \Cref{prop:search-id} gives an example where
+the obstruction persists even though each individual space of paths
+is connected.
+
+In general, a \emph{coherent search} asks for the space of runs over
+a diagram that extend a run already specified on its boundary. If a
+second search depends on a solution of the first, a solution of the
+composite consists of the first witness together with a witness for
+the continuation it selects. A \emph{homotopical dominance} is a
+class of solution spaces that contains the one-point space and is
+closed under this operation in families. We construct the least
+such class containing a given collection of observations. Which
+observations can themselves be described by a finite program is
+the question that brings us back to machines as data.
+
+\paragraph{Machines as data.}
+Classically, a universal machine reads a description of a machine
+together with its input. Its construction requires a coding convention,
+and many conventions serve. In \cref{sec:machines-as-data} we let
+the convention itself vary. One evaluation family ranges over the
+permitted ways of writing instructions as typed paths and interpreting
+complete records as programs. Choosing an encoding and interpretation
+recovers the evaluator for that presentation.
+
+There is a practical reason to keep track of the choice. A change of
+encoding can send two different source records to the same text.
+If the source record and the way it produced the transmitted text
+are retained, we can still interpret that record. For an operation
+to depend on the text alone, its answers on different source readings
+must agree, and those agreements must be compatible on triples and
+all higher overlaps. This is the content of \v{C}ech descent for
+codes. At the ordinary binary encoding we construct a finite multitape
+interpreter whose own description is an admissible input to it.
+Here the passage from running a program to running a program on its
+own description takes place within the machine language itself.
+
+The classical $s$--$m$--$n$ theorem gives a first test of this
+construction. It says that fixing an argument of a program can
+itself be performed by a program transformation. In
+\cref{sec:higher-smn}, the parameter can be supplied by a computation.
+The specialized program can be written before that computation has
+run. At execution time it obtains the parameter and passes it,
+together with the remaining input, to the body. Cutting a run at
+this handoff identifies the whole space of histories of the
+specialized program with the space of compatible histories of the
+two pieces. The identification still holds when part of the run is
+prescribed on a boundary.
+
+Specialization suggests how programs might serve as names for
+mathematical objects. This is the idea behind an \emph{assembly},
+an object presented by values together with computational names for
+them. To construct assemblies we will need to know what one program
+can do uniformly with such names. We first develop the computability
+theory needed to answer that question.
+
+\paragraph{Enumeration, halting, and self-reference.}
+In \cref{sec:higher-enumeration}, a family of computations supplied
+by a program description is obtained from one generic evaluator by
+substituting the appropriate program parameters. This recovers the
+entire family of observed solutions, including identifications and
+the restrictions to prescribed boundaries. There is also an evaluator
+for searches described by trees of questions. At each node the
+particular answer obtained determines which question is asked next.
+
+What witnesses success in such a tree? \Cref{sec:higher-normal-form}
+decomposes the solution space by the finite number of questions
+answered along a successful branch. It also describes when two
+branches are identified. After identifying their first answers, one
+must carry the remainder of one branch along that identification
+before comparing it with the other. Machine time has a different
+normal form. An individual returning run has an exact return time.
+Over a diagram it has a \emph{time profile}, assigning a return time
+to each input compatibly with the paths between inputs. Over an
+infinite family, every return time can be finite without there being
+a common finite bound.
+
+This distinction changes the halting question. In
+\cref{sec:higher-halting}, asking whether a program halts on its own
+code gives the familiar complete computably enumerable set. Now pair
+that same code with each natural number in turn and ask whether the
+program returns at every one of those inputs. A positive answer
+means that for every coordinate there is some finite stage witnessing
+return there. In the same program numbering, this second diagonal
+is complete for $\Pi^0_2$, the class of numerical predicates given
+by a universal quantifier followed by an existential quantifier over
+a computable test. The two complexity levels thus arise from two
+observations of the same interpreter.
+
+\Cref{sec:higher-second-recursion} returns to self-reference. Given
+a total program transformation computed in the machine language,
+Kleene's second recursion theorem asks for a program whose behaviour
+agrees with that of its transform. In the higher theorem we construct
+a single program and an identification between its execution graph
+and that of its transform. This one identification gives equivalent
+spaces of solutions for every diagram and prescribed boundary at
+once. At numerical inputs it recovers the usual equality of partial
+functions.
+
+\paragraph{From programs to realizability.}
+We can now return to computational names. To represent a function on
+names, we need to apply a program to an argument and use what it
+returns in a further application. \Cref{sec:hpca} constructs
+executable programs for constants and substitution and proves their
+laws for partial application. This gives a \emph{typed partial
+combinatory algebra}: a system in which programs of the appropriate
+types can be applied to arguments and combined to represent
+functions. Application can itself be observed over a diagram with
+part of the run fixed. At the binary encoding we recover Kleene's
+first algebra, in which a program number acts on a numerical argument
+by running the program it names.
+
+In \cref{sec:higher-assemblies}, a program name and a value determine
+a space of witnesses that the name realizes the value. A map of
+assemblies is \emph{tracked} when one program takes each name of an
+input to a name of its image, with a compatible action on realization
+witnesses. Here the earlier obstruction to coherent choice has a
+concrete consequence. Every value in a diagram may admit a name
+individually while the diagram admits no compatible family of names.
+The assembly of diagrams therefore has as its values precisely the
+diagrams admitting such a family. For each value and proposed name
+we retain the space of ways that name realizes it.
+
+\Cref{sec:assembly-descent} asks how these presentations should glue.
+A sheaf expresses the principle that compatible data on a cover
+determine data on the object it covers. We examine two choices of
+descent. The first uses assemblies with their full spaces of
+realization witnesses. The second also requires descent along the
+passage from a witness space to the proposition that a witness
+exists. Assemblies in which each point has a specified name give
+concrete local presentations for comparing these choices.
+
+In \cref{sec:bounded-effective} we adjoin quotients of coherent
+equivalence data and consider objects whose identifications have
+finite height. The height can vary from object to object. For the
+program algebras constructed in spaces, this gives two bounded
+elementary $\infty$-toposes of realizability in Maruyama's
+universe-based sense~\cite{MaruyamaReal,MaruyamaLanguage}. Both
+support dependent types and universes in which equivalences identify
+types. The distinction between the models is visible even among
+their internal sets, the types in which any two identifications of
+the same points agree. For binary programs, the internal sets of the
+model built using witness existence form Hyland's effective topos
+\cite{HylandEff}. In the model retaining full witnesses, each small
+space determines an internal set, and maps between the resulting sets
+are exactly the homotopy classes of maps between the original spaces.
+Appendix~\ref{app:full-completion} shows that these internal sets
+admit no single object of truth values classifying all their
+subobjects.
+
+\paragraph{What the internal language computes.}
+We can now pose the search questions of the first part inside the
+models themselves. \Cref{sec:effective-dominances} shows that, in
+either binary model, adjoining countable first return to finite hit
+gives exactly the $\Pi^0_2$ subsets of the named natural numbers.
+Another example shows what can change even when the existence
+predicates stay the same. In the full-witness model we adjoin to
+finite hit an observation whose solutions have a two-element group
+of symmetries. The existence predicates in the resulting dominance
+are still precisely the finite-hit predicates. Locally over success,
+its witness spaces are connected and their symmetry groups are
+finite groups of order a power of two.
+
+Finally, \cref{sec:effective-extraction} asks what a term in either
+model computes. In both binary models the maps from the named natural
+numbers to themselves are exactly the total recursive functions.
+Internally, the assertion that every numerical function has a program
+index holds as a proposition. This is the form of Church's thesis
+obtained in these models.
+
+We can also return to the interchange of bits with which we began.
+Suppose a derivation in the type theory supplies, for each natural
+number, an identification of the type of bits with itself. From that
+derivation we construct a binary program. On each numeral it reports
+whether carrying a bit along the given identification preserves or
+exchanges its value, and it returns a formal derivation certifying
+its answer. Thus a question that began as one about the meaning of
+identity in type theory ends with a calculation that can be run on
+the original machine.
 
 \section{Generalized automata and their higher category}
 \label{sec:foundations}
@@ -389,21 +534,10 @@ for a memory's read value.
 
 A quiver is a typed alphabet. Each letter is an edge, and a word is
 now a path whose successive edges come with identifications of their
-incident vertices. The square below expresses how the free Segal
-object on a quiver extends the free word monoid on an alphabet.
-Its right-hand functor is constructed in \cref{thm:free-paths}.
-\[
-\begin{tikzcd}[column sep=large]
- \E\arrow[r,"\Loop"]\arrow[d,"\Wrd"']&
- \Quiv(\E)\arrow[d,"\Path"]\\
- \Seg_1(\E)\arrow[r,hook]&\Seg(\E).
-\end{tikzcd}
-\]
-Here $\Seg_1(\E)$ denotes the fibre at the terminal vertex object.
-The component of the square at $A$ identifies the length-$n$ arrows
-of $\Path(\Loop(A))$ with $A^n$. A transducer action on a free path
-interface will extend the two laws in \eqref{eq:classical-word-laws}
-to these matched strings.
+incident vertices. With one vertex, every string of letters forms a
+path. With several vertices, the action of a transducer extends the
+two laws in \eqref{eq:classical-word-laws} to strings with matching
+endpoints (\cref{thm:free-paths,cor:words}).
 
 \subsection{The ambient category and internal quivers}
 \label{subsec:ambient}
@@ -505,6 +639,8 @@ string as a path. We shall also allow interfaces that already have a
 specified composition. In both cases a Segal object presents the
 internal category by its objects of composable arrows.
 \begin{definition}\label{def:segal}
+Write $\Delta$ for the simplex category, with finite nonempty ordinals
+$[n]=\{0<\cdots<n\}$ and order-preserving maps.
 A \term{Segal object} is a simplicial object $A_\bullet:\Delta^{\op}\to\E$
 for which
 \[
@@ -531,7 +667,10 @@ Degree-one restriction has a left adjoint
 \end{tikzcd}
 \qquad \Path\dashv U.
 \]
-The free path functor preserves the vertex object. Over $X$ its arrow object is
+The free path functor preserves the vertex object. Over $X$, write
+$1_X$ for the identity span $X\xleftarrow{\id}X\xrightarrow{\id}X$
+and $G^{\otimes_X n}$ for the $n$-fold pullback composite of $G$
+over $X$. The arrow object is
 \begin{equation}\label{eq:free-path-formula}
  U\Path_X(G)\simeq\coprod_{n\geq0}G^{\otimes_X n},
  \qquad G^{\otimes_X0}=1_X.
@@ -582,6 +721,19 @@ On discrete quivers the other endpoint pullbacks impose exactly
 composability of consecutive edges. These formulas give concatenation
 and the empty string.
 \end{proof}
+
+Write $\Seg_1(\E)$ for the fibre of the vertex functor
+$\Seg(\E)\to\E$ at the terminal object. The word and path constructions
+of \cref{cor:words} fit into the square
+\[
+\begin{tikzcd}[column sep=large]
+ \E\arrow[r,"\Loop"]\arrow[d,"\Wrd"']&
+ \Quiv(\E)\arrow[d,"\Path"]\\
+ \Seg_1(\E)\arrow[r,hook]&\Seg(\E).
+\end{tikzcd}
+\]
+At an alphabet $A$ the length-$n$ arrows of $\Path(\Loop(A))$
+are the words in $A^n$.
 
 \begin{remark}\label{rem:path-base-change}
 Two changes of base occur below. For $u:T'\to T$ between ambient
@@ -1595,7 +1747,9 @@ spatial arrow. Form the \term{command quiver}
 A command comprises a motion and a value to write at the current root.
 
 \begin{proposition}[Generated Moore update]\label{prop:generated-update}
-Set $p=\ell\Read:S_{\all}\to O$. Writing at the current root and then
+Set $p=\ell\Read:S_{\all}\to O$. Let $\Rec_d$ denote re-centering
+a store by precomposition with the cell map for the motion $d$ in
+\eqref{eq:recenter-cells}. Writing at the current root and then
 re-centering constructs
 \[
  U:C_{\mathrm{cmd},1}\times_{t_{\mathrm{cmd}},O,p}S_{\all}\longrightarrow S_{\all},
@@ -2532,8 +2686,9 @@ For the machine signature $s$ records a presented execution family,
 a named shape, and a matching boundary; $F_s$ is its solution fibre.
 The dominance generated by this presentation is denoted $\mathfrak D(F)$.
 Call a family $W\to X$ \term{$H$-semidecidable} relative to $F$ when its
-classifying map factors through $\mathfrak D(F)$. Its classifier is the
-restriction of the universal family,
+classifying map factors through $\mathfrak D(F)$. Write
+$\operatorname{El}(T)$ for the fibre of the universal family at a
+code $T:\mathcal U$. Restricting that family gives the classifier
 \[
  u_F^H:\sum_{T:\mathfrak D(F)}\operatorname{El}(T)
           \longrightarrow\mathfrak D(F).
@@ -2614,8 +2769,12 @@ ambient span $1\leftarrow A\to1$ were supplied as a primitive,
 its point query would already present every small $A$. In the machine
 catalogue we use the displayed program, history or observation maps
 and the indicated input data. The completion states what is admitted
-by substitution. A program presentation supplies the description and
-dispatch maps realizing a particular instance. These distinctions also
+by substitution. A \emph{program presentation} of a partial map
+$f:X\rightharpoonup Y$ consists of a description $p$ with its input
+and output operations and a path $\mathopen{[\![}p\mathclose{]\!]}=f$
+of partial maps. Here $\mathopen{[\![}p\mathclose{]\!]}$ is the
+operation obtained by executing $p$ (\cref{def:code-program-presentation}).
+These distinctions also
 occur for ordinary dominances and chosen Rosolini searches
 \cite{SearchDominances,EscardoKnappSearch}.
 
@@ -2688,9 +2847,19 @@ composition relation. Fibrewise components before search would make
 both families terminal over the base.
 \end{example}
 
+For diagrams of programs $p$, inputs $x$ and prescribed outputs $y$
+indexed by $L$, write
+\[
+ \mathcal H_p^L(x;y)=\prod_{t:L}\mathcal H_{p_t}(x_t;y_t)
+\]
+for the space of sections of their endpoint histories. A single
+program or input determines a constant diagram. A ground space $Y$
+can be supplied as the edges from the first to the second vertex
+of a two-vertex quiver. Its identity program passes on its input.
+
 \begin{proposition}[Homotopies computed by the identity record]\label{prop:search-id}
-For a named ground space $Y$ the identity program and a shape
-$0\to L$ give
+For a named ground space $Y$, input and output diagrams $b,c:L\to Y$,
+and the shape $0\to L$, the identity program gives
 \[
  \mathcal H_{\id_Y}^L(b;c)\simeq
         \operatorname{Id}_{Y^L}(b,c).
@@ -2704,9 +2873,8 @@ point fibres.
 The return graph of the identity is the diagonal of $Y$. Its
 section at $(b,c)$ is $\prod_{l:L}(b_l=c_l)$, the stated path
 space by dependent function extensionality. Restrict the equation
-to $K$ and take its fibre to get the relative statement. A ground
-space $Y$ is supplied by its two-vertex edge presentation and the
-identity by passing on the input. Take $Y=L=K(\mathbb Z,2)$ in
+to $K$ and take its fibre to get the relative statement. Take
+$Y=L=K(\mathbb Z,2)$ in
 spaces, with basepoint $*$. At $(b,c)=(\id_Y,\mathrm{const}_*)$
 a solution would contract $Y$, contradicting $\pi_2Y=\mathbb Z$.
 Every point fibre is connected since $Y$ is simply connected.
@@ -2728,7 +2896,8 @@ In the current slice $\mathcal C=\E/T$, take a spectrum object $D$ and
 the identity instruction on $Y=\Omega^\infty D$. For $i:K\to L$ form
 $C_i=\operatorname{cofib}(\Sigma^\infty_+K\to\Sigma^\infty_+L)$ in
 $\mathrm{Sp}(\mathcal C)$. Let $\operatorname{map}$ denote its mapping
-spectrum and put $Z_i=\Omega^\infty\operatorname{map}(C_i,D)$.
+spectrum and put $Z_i=\Omega^\infty\operatorname{map}(C_i,D)$, an
+external space.
 Mapping the cofiber into $D$ and using the stabilization adjunction
 \cite[Section~1.4.4]{HA} identifies $Z_i$ with the fibre at zero of
 $r:\Map_{\mathcal C}(L,Y)\to\Map_{\mathcal C}(K,Y)$. For diagrams
@@ -2748,9 +2917,41 @@ The cofiber calculation and the relative path calculation are
 The map between identity types is $\operatorname{ap}_r$. Translation
 by $b$ takes a point of this homotopy fibre to a homotopy $b\simeq c$
 and the required identification with $h$ on $K$. Subtraction of $b$
-is inverse. The calculation at
-each test parameter gives the internal family, since slice pullback
-preserves the limits and colimits defining loop and suspension objects.
+is inverse.
+
+To represent this calculation in $\E/T$, form the homotopy pullback
+\[
+ \underline{Z}_i=1_T\times_{Y^K}Y^L
+\]
+along the zero section $1_T\to Y^K$ and restriction $Y^L\to Y^K$.
+For $u:S\to T$, write $K_S,L_S,Y_S,i_S$ for the pullbacks of
+$K,L,Y,i$. Beck--Chevalley for dependent products identifies
+$u^*(Y^L)$ with $Y_S^{L_S}$ and $u^*(Y^K)$ with $Y_S^{K_S}$,
+compatibly with restriction and the zero section. Taking sections
+$\Gamma_S=\Map_{\E/S}(1_S,-)$ of the pulled-back square gives
+\[
+ \begin{aligned}
+ \Gamma_S(u^*\underline{Z}_i)
+ &\simeq \operatorname{fib}_0\bigl(
+   \Map_{\E/S}(L_S,Y_S)\longrightarrow\Map_{\E/S}(K_S,Y_S)\bigr)\\
+ &\simeq \Omega^\infty\operatorname{map}_{\mathrm{Sp}(\E/S)}
+                      (C_{i_S},u^*D).
+ \end{aligned}
+\]
+The second equivalence is the cofiber calculation for $i_S$ in
+$\E/S$. Pullback of spectra preserves suspension spectra and
+cofibers, so $C_{i_S}\simeq u^*C_i$. Both equivalences are natural
+under further pullback.
+At $u=\id_T$ they give $\Gamma_T(\underline{Z}_i)\simeq Z_i$.
+Thus $(\delta,h')$ specifies a section $\widetilde\delta$ of
+$\underline{Z}_i$. Translation by $b$ on each test identifies
+the internal path object $(0=\widetilde\delta)_{\underline{Z}_i}$
+with the relative solution object. For example, in $\E=\Sps$ take
+the discrete base $T=\{0,1\}$, $i:\varnothing\to1_T$, and the constant
+Eilenberg--Mac Lane spectrum $H\mathbb Z$. The sections of
+$\underline{Z}_i$ over $T$ form $\mathbb Z^2$, and its sections over
+either point form $\mathbb Z$.
+
 In spaces take the Eilenberg--Mac Lane spectrum $HA$ of an abelian
 group $A$. For $D=\Sigma^n HA$ the obstruction is
 $[\widetilde\delta]\in H^n(L,K;A)$, with relative cohomology defined
@@ -3730,8 +3931,10 @@ $B_1\amalg B_2$ contributes its restrictions to $B_1$ and $B_2$.
 For three decompositions either order of refinement gives the same
 triple pullbacks over $B$. The cone comparisons of \cref{lem:coherence}
 give compatibility for any finite iteration and under parameter change.
-This recursion uses only the finite expression tree and applies to
-arbitrary internal quivers at its leaves.
+This recursion uses only the finite expression tree. Each port at a
+leaf may carry any internal Segal object. When a port is specified
+by an internal quiver $J$, its interface is the free Segal object
+$\Path(J)$ of \cref{thm:free-paths}.
 A wire joins an external input or a box output to a box input or
 an external output of the same type. The structural permutations
 pair the source and destination wire ends bijectively. A route starts at its
@@ -5138,7 +5341,7 @@ types, and let $u:D\to(P\times X)\times Y$ be the joint evaluation
 graph constructed in \cref{thm:code-interpreter,thm:code-main}.
 
 \begin{theorem}[Universal family of presented coherent searches]\label{thm:search-universal}
-For a small indexed signature of shapes $i_j$ form the matching
+For a small signature of shapes $(i_j:K_j\to L_j)_{j:J}$ form the matching
 object $\mathcal M=\sum_j M_{i_j}(u)$ and the family over it
 $\sum_j D^{L_j}\to\mathcal M$. Its fibre at a problem record
 $(j,m)$ is its search semantics. A family of program interpretations
@@ -5160,7 +5363,7 @@ Let $\Lambda=\sum_j\lambda_{i_j}(u)$ be the map between the two
 dependent sums in the statement. At a problem $(j,m)$ one has
 \[
  \operatorname{fib}_{(j,m)}(\Lambda)
- \simeq\operatorname{fib}_m\big(E^{L_j}\to M_{i_j}(u)\big)
+ \simeq\operatorname{fib}_m\big(D^{L_j}\to M_{i_j}(u)\big)
  =\mathsf{Sol}_{i_j}(u;m).
 \]
 The first equivalence transports a witness to the fibre over $j$ by
@@ -5194,6 +5397,15 @@ object are semantic parameters. The numerical obstruction in
 \cref{thm:search-diagonal} distinguishes this universal family from
 a finite machine that signals the existence of an arbitrary solution.
 
+A coding substitution $c$ sends vertices to vertices and each
+generating edge to a path between the images of its endpoints.
+Extending by concatenation gives the transmission map $e:L\to W$
+from the object of complete source records to the object of target paths.
+A \emph{factored transmission} of $w:W$ includes a record $\ell:L$
+and a path $e(\ell)=w$. Write
+$T_c=\sum_{w:W}\sum_{\ell:L}(e(\ell)=w)$ for their total object
+and $r_c:T_c\to L$ for projection to the source record.
+
 \begin{proposition}[Transmission of coherent problems]\label{prop:search-descent}
 Factored transmissions transport the universal search family by the
 equivalence with complete source records. Descent of an operation
@@ -5203,9 +5415,10 @@ admitting a coherent source lift is instead the image of the map on
 diagrams. These two loci can differ.
 \end{proposition}
 \begin{proof}
-The equivalences $T_c\simeq L_{\rm src}$ of
-\cref{def:code-convention} induce equivalences on both source and
-matching objects. For $e:A\to B$ descend the family to its image as in
+Projection $r_c:T_c\to L$ is an equivalence since its fibre at $\ell$
+is the contractible space $\sum_{w:W}(e(\ell)=w)$
+(\cref{def:code-convention}). It induces equivalences on both source
+and matching objects. For $e:A\to B$ descend the family to its image as in
 \cref{thm:code-main}, then apply $\lambda_i$ there. At a diagram
 $b:J\to B$ the comparison between the two loci is
 \[
@@ -5257,6 +5470,21 @@ tables is implemented by the binary interpreter of
 outputs an empty object list; for the split extension it records the
 two splittings and their two-element automorphism groups.
 \end{proof}
+
+For a family $F\to S$ of primitive questions and their solutions,
+write $F_s$ for the solution space of $s:S$. A well-founded search
+tree is a leaf or a node $\mathrm{node}(s,k)$ with one continuation
+$k(w)$ for each $w:F_s$. Its type $T$ is the initial algebra of
+$Z\mapsto 1+\sum_{s:S} Z^{F_s}$. The type $V(t)$ of successful
+leaves of a tree $t:T$ is given by recursion,
+\[
+ V(\mathrm{leaf})=1,\qquad
+ V(\mathrm{node}(s,k))=\sum_{w:F_s}V(k(w)).
+\]
+Thus a successful leaf records each answer on its branch. Grafting
+at the successful leaves replaces each of them by its assigned
+continuation tree. \Cref{con:search-tree,prop:search-tree} construct
+these objects and verify the substitution law.
 
 \begin{definition}[A program that emits its search problem]\label{def:search-emission}
 There is a uniform way to give finite descriptions of a varying class
@@ -5335,8 +5563,9 @@ For the copier, a header and an ordered list of rows suffice.
 Describing a composite machine also requires fields for its component
 memories, the controllers that use them, and their wiring. The grammar
 below supplies those fields and assigns each constructor the semantics
-of \cref{sec:read-control,sec:execution}. Write $[n]=\coprod_{i<n}1$,
-with $[0]=0$, also in each parameter slice. Such a finite arity counts
+of \cref{sec:read-control,sec:execution}. Write
+$\mathrm{Fin}(n)=\coprod_{i<n}1$ for the $n$-element object in each
+parameter slice, with $\mathrm{Fin}(0)=0$. Such a finite arity counts
 the occurrences of a constructor's fields. A field value may range
 over a higher internal object.
 
@@ -5344,7 +5573,7 @@ over a higher internal object.
 \label{def:code-geometry}
 A geometric context displays named vertex, edge and value families, their
 displayed source, target and value anchors, and the blank sections
-used by the memories. An explicitly enumerated finite family has the expression $[n]$.
+used by the memories. An explicitly enumerated finite family has the expression $\mathrm{Fin}(n)$.
 A family indexed over a parameter enters by its own projection,
 including when its fibres admit only local enumerations. A name for an element of another family is a variable over
 that family or a designated datum of the geometric context. The
@@ -5576,7 +5805,7 @@ A branch is a structural term returning a tagged sum. In particular
 the family of instruction codes of private arity $k$ is constructed
 from the term judgments:
 \[
- G_k=\sum_{z:O}\ \sum_{t:[k]\to O}
+ G_k=\sum_{z:O}\ \sum_{t:\mathrm{Fin}(k)\to O}
     \mathsf{Term}\bigl(z,\operatorname{sum}_{j<k}t(j)\bigr).
 \]
 Here $\operatorname{sum}$ is the formal coproduct type constructor
@@ -5614,7 +5843,7 @@ record object $P(a,b)$ as follows. A finite shape gives $n$ private
 nodes and the outlet arities $k_i$ of their instructions $g_i\in
 G_{k_i}$. A wire from $z$ chooses a destination of matching type:
 \[
- W_b(z)=\sum_{v:[n]\amalg 1}\operatorname{Id}_O(z,d_v),
+ W_b(z)=\sum_{v:\mathrm{Fin}(n)\amalg 1}\operatorname{Id}_O(z,d_v),
  \qquad d_i=s(g_i),\qquad d_{\rm ret}=b .
 \]
 There is one entry wire. Each private instruction outlet has a
@@ -5633,10 +5862,10 @@ boundary types persist over their entire parameter base.
 \begin{construction}[Finite charts without a global numbering]
 \leavevmode
 \begin{enumerate}[proofsteps]
-\item \textbf{Form the permutation quotient.} The indices $[n]$ in this formula are coordinates for the addressed
+\item \textbf{Form the permutation quotient.} The indices in $\mathrm{Fin}(n)$ are coordinates for the addressed
 presentation. There is an intrinsic version for finite node families
 without a global numbering. Let $P_n$ denote the entire $n$-node
-summand, including its arity assignment. A permutation of $[n]$
+summand, including its arity assignment. A permutation of $\mathrm{Fin}(n)$
 reindexes the instruction family and every node destination and
 fixes the return destination. Evaluation of an instruction and the
 type identification on each wire are carried along that permutation.
@@ -5646,15 +5875,14 @@ $\Sigma_n$ on $P_n$. Form the object
  P_{\rm un}(a,b)=\coprod_{n\ge0}P_n/\!/\Sigma_n
 \]
 by realizing the action groupoids. 
-\item \textbf{Construct the frame torsor.} Over a parameter $T$ in the
-cardinality-$n$ sector, a chart with node family $N$ locally of shape
-$[n]$ gives the frame object
-$F=\operatorname{Equiv}_T([n]_T,N)$. It is a $\Sigma_n$-torsor:
-frames exist on the trivializing cover and two frames differ by
-their unique transition permutation. Expressing the instructions,
+\item \textbf{Construct the frame torsor.} Let $N\to T$ be the node
+family of a chart in the cardinality-$n$ sector. Its object of frames is
+$F=\operatorname{Equiv}_T(\mathrm{Fin}(n)_T,N)$. Frames exist on the
+trivializing cover, and two frames differ by a unique permutation.
+Thus $F$ is a $\Sigma_n$-torsor. Expressing the instructions,
 entry and jumps in a frame gives an equivariant $F\to P_n$.
 \item \textbf{Descend the node family.} Conversely, from such a torsor and map, descend the node family as
-$F\times_{\Sigma_n}[n]$, together with those same fields. Over $F$
+$F\times_{\Sigma_n}\mathrm{Fin}(n)$, together with those same fields. Over $F$
 these constructions are inverse by the chosen frame there; effective
 descent gives the inverses over $T$ \cite[Theorem~6.1.0.6]{HTT}. A varying cardinality uses the
 coproduct sectors. A global frame would, for instance, trivialize
@@ -5746,7 +5974,7 @@ Coproduct over shapes proves the assertion in the boundary slice.\qedhere
 For a table with $m$ named controls, $k$ named symbols and $r$ tapes
 there is a shorter presentation. List the $N=mk^r$ read contexts.
 Give a quiver vertices $0,\ldots,N$ and from $i$ to $i+1$ the edge
-set $1\amalg[m]\times[k]^r\times\{L,S,R\}^r$. Its paths from $0$
+set $1\amalg\mathrm{Fin}(m)\times\mathrm{Fin}(k)^r\times\{L,S,R\}^r$. Its paths from $0$
 to $N$ are precisely the complete tables of \cref{prop:tm-controller}.
 This path traverses the rows in their presentation order.
 The paths of \cref{thm:generated-execution} instead follow the
@@ -5981,7 +6209,7 @@ Indeed, monicity of $s$ identifies
 $\operatorname{Id}_W(s\lambda l,sv)$ with
 $\operatorname{Id}_{A_D}(\lambda l,v)$. Dependent sum over $l$ gives
 the assertion, also with variable $v$. 
-\item \textbf{Compare the two Čech nerves.} In particular in every degree
+\item \textbf{Compare the two \cech{} nerves.} In particular in every degree
 \[
  C_k(e)=L^{\times_W(k+1)}\simeq L^{\times_{A_D}(k+1)}=C_k(\lambda).
 \]
@@ -6345,16 +6573,29 @@ state and whose target is in $Y$. Indeed $Y$ has no outgoing edge.
 Its return object in the slice is
 \[
  V_a\times_{i_p,Z_p,s}\Path(C_p)_1\times_{t,Z_p}Y
- \;\simeq\;\coprod_{n\ge0}R_n .
+ \;\simeq\;\coprod_{n\ge0}R_n^{\mathrm{chart}} .
 \]
 \item \textbf{Identify its exact-length summands.} By \cref{thm:free-paths} the length-$n$ summand is precisely
 \begin{equation}\label{eq:code-return-domain}
- R_n=V_a\times_{i_p,Z_p,\sigma_n}H_n(C_p)
+ R_n^{\mathrm{chart}}=V_a\times_{i_p,Z_p,\sigma_n}H_n(C_p)
                       \times_{\tau_n,Z_p}Y .
 \end{equation}
-For $n=0$ this includes direct entry-to-output paths. By
-\cref{lem:det-history} the $R_n$ are monic and pairwise disjoint
-over $V_a$. Their coproduct with its final-value map
+To compare this grading with \cref{def:outcome}, let $\theta_p$ have
+source map $\id_{X_p}$ and outcome map
+$X_p\xrightarrow{f_p}X_p\amalg Y\simeq Y\amalg X_p$.
+Write $I_X=i_p^*X_p$ and $I_Y=i_p^*Y$ for the two entry sectors.
+Over $V_a\times Y$ we have
+\[
+ R_0^{\mathrm{chart}}\simeq I_Y,\qquad
+ R_{n+1}^{\mathrm{chart}}\simeq I_X\times_{X_p}R_n(\theta_p).
+\]
+A length-zero return enters $Y$ directly. Splitting a positive
+chart path at its last edge gives $n$ continuations followed by one
+exit, with their endpoint identifications. Concatenation recovers
+the chart path. This is the horizon comparison of
+\cref{thm:search-clock,prop:smn-bounded}. By \cref{lem:det-history}
+the $R_n^{\mathrm{chart}}$ are monic and pairwise disjoint over
+$V_a$. Their coproduct with its final-value map
 is the finite-return trace of \cref{thm:execution-trace,thm:trace}.
 \item \textbf{Retain the primitive actions in each history.} Every active occurrence in the pullback is precisely its primitive
 action followed by its typed wire. Hence this is also the direct
@@ -6979,12 +7220,13 @@ configuration, first halting and the output of the target.
 \begin{proof}
 \leavevmode
 \begin{enumerate}[proofsteps]
-\item \textbf{Encode the finite transition table.} For positive $(r,m,k)$ let $[m]=\{0,\ldots,m-1\}$ and
+\item \textbf{Encode the finite transition table.} For positive $(r,m,k)$
+use the addresses $0,\ldots,m-1$ in $\mathrm{Fin}(m)$ and put
 $\mathcal D=\{L,S,R\}$. After the header $\nu(r)\nu(m)\nu(k)$
 parse exactly $mk^r$ rows in lexicographic key order. Their type is
 \[
- [m]\times[k]^r\longrightarrow
-       1\amalg\bigl([m]\times[k]^r\times\mathcal D^r\bigr).
+ \mathrm{Fin}(m)\times\mathrm{Fin}(k)^r\longrightarrow
+       1\amalg\bigl(\mathrm{Fin}(m)\times\mathrm{Fin}(k)^r\times\mathcal D^r\bigr).
 \]
 A failure bit has no fields. A success bit carries the displayed data
 with their bounds. Require the record to end after its last row.
@@ -7671,12 +7913,14 @@ machine write the instructions for the remaining computation?
 
 \subsection{Fixing an argument of a search description}\label{subsec:intrinsic-parameter}
 A solution of a homotopical search can be the parameter passed on to
-the body of another search. Fix the family of primitive questions
-$F\to S$ and write
+the body of another search. For a family $F\to S$ of primitive
+questions, let $T$ be its type of well-founded search trees and
+$V(t)$ the type of successful leaves of $t$, as in
+\cref{subsec:search-coding}. Write
 \[
  C_F(Y)=\sum_{t:T}\bigl(V(t)\to Y\bigr)
 \]
-for the labelled search trees constructed in \cref{con:search-tree}.
+for the trees with a $Y$-label at each successful leaf.
 A leaf labelled by $y$ is denoted $\eta(y)$. A node requesting
 $s$ has a continuation $F_s\to C_F(Y)$. For $d=(t,v)$ write
 $H_d(y)=\sum_{w:V(t)}(v(w)=y)$. A chosen family of bodies is a
@@ -7729,14 +7973,22 @@ names. Abstract currying alone would not supply that program.
 
 \subsection{Specialization over an observation shape}\label{subsec:search-smn}
 
-Write $\mathcal H_p^L(x;y)=\prod_{t:L}\mathcal H_{p_t}(x_t;y_t)$
-for the section space of a family of marked endpoint histories.
-Here $p,x,y$ denote diagrams; a single code or input gives its
-constant diagram. A relative history is the fibre of restriction
-at the prescribed $K$-history.
+For a program body $p$ with boundary $A\times X\to Y$ and a
+nullary parameter printer $\ell$ with boundary $1\to A$, define
+the native residual record by
+\[
+ S(p,\ell)=\operatorname{Seq}\bigl(\operatorname{Carry}_X(\ell),p\bigr).
+\]
+The first child runs $\ell$ while carrying the input $x:X$.
+At a return $a:A$ the second child runs $p$ on $(a,x)$. These are the
+record constructors of \cref{subsec:code-effectivity}.
+For diagrams of programs, inputs and outputs, use the endpoint
+sections $\mathcal H_p^L(x;y)$ of \cref{subsec:search-main}.
+For a boundary $i:K\to L$, a relative history is a point of the
+fibre of restriction at the prescribed $K$-history.
 
 \begin{theorem}[Coherent parameter theorem]\label{thm:search-smn}
-The same total emitter which writes the residual $S(p,\ell)$ gives
+The total emitter for the residual $S(p,\ell)$ gives
 a coherent equivalence at prescribed diagrams $x,y$,
 \[
  \mathcal H_{S(p,\ell)}^L(x;y)\simeq
@@ -7869,8 +8121,9 @@ readers are classified by the families of
 \label{subsec:smn-emitter}
 
 Use the code-handling context of \cref{subsec:code-reflection}, with
-the preceding record types and their constructors displayed. For a
-record $p\in L_0$ and a record $\ell\in L_1$ define
+the preceding record types and their constructors displayed. For
+$p\in L_0$ and $\ell\in L_1$ the residual of \cref{subsec:search-smn}
+is the record
 \begin{equation}\label{eq:smn-graft}
  S(p,\ell)=\operatorname{Seq}
        \bigl(\operatorname{Carry}_{X}(\ell),p\bigr)\ \in L_2 .
@@ -8643,9 +8896,15 @@ be filled in that graph and may use a solution to select the next
 problem. Both levels admit an indexed evaluator.
 
 \begin{theorem}[Enumeration at a shape]\label{thm:search-enum}
-Let $d$ be a presented family, with code assignment $t_d$ of
-\cref{thm:enum-generic}. Write $u_d$ and $u$ for its joint history
-map and that of the generic evaluator. The square of solution families
+Let $d:A\times X\rightharpoonup Y$ be a presented family and put
+$P_{X,Y}=\mathsf{Cl}(X,Y)$, the object of program closures at this
+boundary. Write $t_d:A\to P_{X,Y}$ for the assignment sending $a$
+to the closure obtained by specializing the description of $d$ at
+$a$ (\cref{eq:closure-translation,thm:enum-generic}). Let
+$u_d:D_d\to(A\times X)\times Y$ and
+$u:D\to(P_{X,Y}\times X)\times Y$ be its joint history map and that
+of the generic evaluator, respectively. For a shape $i:K\to L$ the
+square of solution families
 \[
 \begin{tikzcd}
  D_d^L \arrow[r]\arrow[d,"\lambda_i(u_d)"']\pb &
@@ -8679,11 +8938,13 @@ operations from applying a probe to that subobject.
 \label{con:search-tree}
 Write $F\to S$ for the chosen family of primitive problems and their
 solutions in \cref{thm:search-universal}, with any other named
-machine sectors included by tagged sum. Form well-founded trees
+machine sectors included by tagged sum. The well-founded trees and
+successful-leaf family introduced in \cref{subsec:search-coding}
+satisfy
 \[
  T \simeq 1+\sum_{s:S}T^{F_s}.
 \]
-A leaf finishes; a node $(s,k)$ requests one solution of $s$ and has
+A leaf finishes. A node $(s,k)$ requests one solution of $s$ and has
 a continuation $k(w)$ for every $w:F_s$. The family of successful
 leaves is determined by
 \[
@@ -9433,16 +9694,23 @@ The decision problem carried by the diagonal depends on the shape.
 An identity shape, for example, has contractible filler fibre at
 every compatible boundary, since its restriction map is an equivalence.
 
+For an enumeration $e\mapsto W_e$ of predicates on numerical codes,
+a partial computable function $h$ is \emph{productive} for a
+predicate $B$ if, whenever $W_e\subseteq B$, the value $h(e)$ is
+defined and lies in $B\setminus W_e$.
+
 \begin{theorem}[The countable observation diagonal]\label{thm:search-diagonal}
-In the original numerical table coding put
+In the original numerical table coding let $D_e(z)$ be the
+subterminal first-return domain of program $e$ on input $z$, with
+its output discarded. For numerical inputs use the pairing
+$\langle p,n\rangle=\beta^{-1}\langle\beta(p),\beta(n)\rangle$,
+where the pair on the right is the word framing of
+\cref{subsec:smn-classical}. Put
 \[
  W_e^\forall(p)=\prod_{n:\mathbb N} D_e(\langle p,n\rangle),
- \qquad A^\forall(p)=W_p^\forall(p),
+ \qquad A^\forall(p)=W_p^\forall(p).
 \]
-where $D_e$ is the subterminal first-return family; any returned
-value is discarded. Here the numerical pair is
-$\beta^{-1}\langle\beta(p),\beta(n)\rangle$ using the word framing
-of \cref{subsec:smn-classical}. These are solution types of the discrete
+These are solution types of the discrete
 observation shape $0\to\mathbb N$. At the numerical point in spaces
 $A^\forall$ is many-one complete for $\Pi^0_2$. Its complement
 has the identity as productive function relative to $e\mapsto
@@ -9515,6 +9783,8 @@ return test at this boundary to the diagonal and gives a productive operation fo
 \item \textbf{Construct the public value port.} Work in the slice over $(a,b):J_0^2$ and put $K=\Path(J)(a,b)$.
 Adjoin to $J$ a new vertex $o$, two loops $\tau,\upsilon$ at $o$,
 an edge $o\to a$ and an edge $b\to o$. Write $J^+$ for this quiver.
+For the two public markers use $m_0=\upsilon$ and $m_1=\tau$,
+in the order of their binary names $0,1$.
 The public value port and its one-excursion subobject are
 \begin{equation}\label{eq:halt-value}
  V_K=\Path(J^+)(o,o),\qquad
@@ -9540,8 +9810,8 @@ has the two-vertex realization of \cref{prop:code-path}.
 \item \textbf{Construct the instruction quiver.} Here is an instruction quiver $D_K$ over the same base. A header
 from start to $(n,r,0)$ specifies positive clock lengths $n,r$.
 For $i<n$ there is one edge from $(n,r,i)$ to $(n,r,i+1)$ for
-each of the following instructions. Register addresses lie in $[r]$
-and destinations in $[n]$. The edge from $(n,r,n)$ to finish is unique.
+each of the following instructions. Register addresses lie in $\mathrm{Fin}(r)$
+and destinations in $\mathrm{Fin}(n)$. The edge from $(n,r,n)$ to finish is unique.
 Write $P=L_K=\Path(D_K)(\mathrm{start},\mathrm{finish})$. A program
 has $r$ registers at the port $V_K$ and enters location zero with
 input in register zero and the other registers at $\epsilon$.
@@ -9651,8 +9921,10 @@ transmission is as in \cref{subsec:enum-conventions}.
 \label{subsec:halt-interpreter}
 
 Define $U_K:P\times V_K\rightharpoonup V_K$ by the finite return of
-the instruction action. In each header sector its configurations
-over the program are $[n]\times V_K^{[r]}$ with a separate returned
+the instruction action. Write $\mathcal H_K(p,x;y)$ for the fibre
+of its joint return graph at program $p$, input $x$ and output $y$.
+In each header sector its configurations
+over the program are $\mathrm{Fin}(n)\times V_K^{\mathrm{Fin}(r)}$ with a separate returned
 port $V_K$. The five instruction sectors above define its transition.
 
 \begin{lemma}[Register bank operations]\label{lem:bank-cursor}
@@ -9660,7 +9932,7 @@ For every positive header size $r$ the map
 $B_r(v)=[v_0]\cdots[v_{r-1}]$ is monic. A single finite collection
 of instruction routines, independent of $r$, reads any addressed entry
 and replaces any addressed entry. On a valid bank their induced maps
-are the corresponding projection and coordinate update in $V_K^{[r]}$.
+are the corresponding projection and coordinate update in $V_K^{\mathrm{Fin}(r)}$.
 \end{lemma}
 \begin{proof}
 Unframing reads $N(k)$ and then moves $k$ whole excursions. After
@@ -9896,9 +10168,8 @@ observed computation can have four different endpoints.
 \subsection{The diagonal and executable observations}
 \label{subsec:halt-obstruction}
 
-The observation family $\mathcal H_K(p,x;y)$ is the endpoint fibre
-of the graph of $U_K$ as in \cref{subsec:enum-conventions}.
-Its dependent sum over $y$ is the subterminal family
+Summing the endpoint family $\mathcal H_K(p,x;y)$ over $y$, as in
+\cref{subsec:enum-conventions}, gives the subterminal family
 $H_K^{\rm ev}\to P\times V_K$. Evaluation at the program's own
 description gives the pullback
 \begin{equation}\label{eq:halt-diagonal}
@@ -10320,8 +10591,8 @@ recovery keeps the endpoints even for the identity excursion.
 
 At the one-vertex public interface with no interior excursions take
 $K=0$ (for example, use two distinct endpoints with no connecting
-path). The only public generators are $\upsilon,\tau$. Give them
-the binary names $0,1$. Write $\gamma=\beta^{-1}:V_0\simeq\mathbb N$
+path). The only public generators are the two markers $m_0,m_1$,
+with binary names $0,1$. Write $\gamma=\beta^{-1}:V_0\simeq\mathbb N$
 using the bijection in \cref{subsec:smn-classical}.
 \begin{lemma}[Simulation at the numerical boundary]\label{lem:halt-compilers}
 There are total effective translations $C:L_0\to\mathbb N$ and
@@ -10403,19 +10674,37 @@ and then execute the program that the transformer returns.
 A fixed point for search must compare spaces of solutions with all
 their boundary data. The return graph is the object on which the
 diagonal construction below produces a path, so one program supplies
-all these comparisons simultaneously.
+all these comparisons simultaneously. Use the program port $P$, its
+value port $V=V_K$, and the spelling $j:P\hookrightarrow V$ of
+\cref{subsec:halt-reification}. For $p:P$ write $u_p$ for its
+evaluation graph over $V\times V$ and $q(p)$ for its classifying
+family, $(x,y)\mapsto\mathcal H_K(p,x;y)$. A path
+$h:q(p)=q(p')$ transports a matching problem $m$ for $u_p$ to a
+problem $h_*m$ for $u_{p'}$.
+
+A program $f:P$ is a \emph{total valid transformer} if, for every
+$p:P$, evaluating $f$ on $j(p)$ returns the spelling of a program.
+Write $F_f(p)$ for that program, so
+$U_K(f,j(p))\simeq j(F_f(p))$. For arbitrary $f,p:P$ let
+$\widehat F(f,p)$ denote the delayed program that, on input $x$,
+runs $f$ on $j(p)$, checks its output against the program format,
+and, on obtaining the spelling of $g:P$, runs $g$ on $x$. A failed
+format test loops. \Cref{thm:srt-section} gives its finite emitter.
 
 \begin{theorem}[Observed recursion and Rice obstruction]\label{thm:search-fixed}
-Let $f$ be a total valid transformer at the same-stage program port.
-The program $p_f$ of \cref{thm:srt-section} gives, for every shape
-$i$ and problem $m$ in its evaluation graph, an equivalence
+For each total valid transformer $f$, the same-stage recursion
+constructor of \cref{thm:srt-section} supplies a program $p_f$
+and a path $h_f:q(p_f)=q(F_f(p_f))$. For every shape $i$ and
+matching problem $m$ in the evaluation graph of $p_f$ this gives an
+equivalence
 \[
  \mathsf{Sol}_i(u_{p_f};m)\simeq
- \mathsf{Sol}_i(u_{F_f(p_f)};h_{f*}m).
+ \mathsf{Sol}_i(u_{F_f(p_f)};(h_f)_*m).
 \]
 It is a family over the transformer, shape and matching data.
-For an arbitrary record $f$ there is the same comparison with the
-delayed transformer $\widehat F(f,p_f)$. A total decision executable
+For an arbitrary record $f$ the same constructor supplies $p_f$
+and a path $q(p_f)=q(\widehat F(f,p_f))$, giving the corresponding
+comparison for the delayed transformer. A total decision executable
 at the native program port and invariant under equivalence of a
 functorially specified family of such observations has constant outlet.
 \end{theorem}
@@ -10902,7 +11191,7 @@ To compose two such applications, the second must receive the value
 selected by a solution of the first. We first describe application
 with this dependence on solutions, then implement it at the typed
 path ports. At the public binary port the resulting application
-recovers Kleene's first partial combinatory algebra.
+recovers Kleene's first partial combinatory algebra (PCA).
 
 \subsection{Application with arbitrary admissible solution spaces}\label{subsec:intrinsic-application}
 Let $M=\mathsf L_{\mathfrak D}$ from \cref{thm:search-generation};
@@ -10968,10 +11257,24 @@ specialization of the represented path algebra gives the classical
 PCA comparison.
 
 \subsection{Application on coherent diagram ports}\label{subsec:search-pca}
-Let $A$ be the path-program algebra constructed in
-\cref{thm:hpca} in the current parameter slice. A diagram program
-and its argument have types $A_{\sigma\to\tau}^L$ and $A_\sigma^L$.
-Their evaluation retains the whole coherent diagram of outputs.
+In the current parameter slice, write $A_\sigma$ for the carrier of
+the path-program algebra $A$ at type $\sigma$. A ground sort has its
+given value object, products have product carriers, and each arrow
+sort has the program carrier $A_{\sigma\to\tau}=P$. The public value
+and program sorts have carriers $V$ and $P$, respectively. To apply
+$e:P$ to $a:A_\sigma$, run $e$ on the public encoding of $a$ and
+decode any return at type $\tau$. Let $D_{\sigma,\tau}$ be the
+domain of this partial operation and $o$ its typed output. Thus
+point application is the span
+\[
+ A_{\sigma\to\tau}\times A_\sigma
+ \longleftarrow D_{\sigma,\tau}\xrightarrow{o} A_\tau ,
+\]
+with monic left leg, as computed in \eqref{eq:hpca-domain}.
+The combinators of \cref{thm:hpca} satisfy their equations as
+equalities of partial operations, including their domains. Powering
+this span by $L$ evaluates an $L$-diagram of programs on an
+$L$-diagram of arguments.
 
 \begin{theorem}[Diagram application and boundary observations]\label{thm:search-pca}
 The carriers $A_\sigma^L$ form a typed partial combinatory algebra
@@ -12071,9 +12374,23 @@ binary assemblies one uses the finite-hit point evaluator and its
 program trackers.
 
 \subsection{Assemblies of coherently realizable diagrams}\label{subsec:search-asm}
-A name of a diagram must realize its values compatibly along the
-diagram. Let $\mathbf X=(X,\sigma,R)$ be a native presentation as
-defined below. Over $X^L\times A_\sigma^L$ take the family
+A native assembly presentation $\mathbf X=(X,\sigma,R)$ has a
+carrier $X$, a realizer type $\sigma$ and a family $R(x,a)$ of
+witnesses that the name $a:A_\sigma$ realizes $x:X$. Its total
+witness object is
+\[
+ \widetilde R=\sum_{x:X}\sum_{a:A_\sigma}R(x,a),
+\]
+and its projection to $X$ is an effective epimorphism. For a second
+presentation $\mathbf Y=(Y,\tau,S)$, a carrier map $f:X\to Y$ is
+\emph{uniformly tracked} when there merely exists a single program
+$e:A_{\sigma\to\tau}$ together with a lift sending every
+$r:R(x,a)$ to a return $d$ of $e$ on $a$ and a witness in
+$S(f(x),o(d))$, coherently in $x,a,r$
+(\cref{eq:asm-lifts,eq:asm-hom}).
+
+A name of an $L$-diagram must realize its values compatibly along
+$L$. Over $X^L\times A_\sigma^L$ take the family
 \[
  R^{[L]}(x,a)=\prod_{l:L}R(x_l,a_l).
 \]
@@ -12128,6 +12445,12 @@ name and total realization space $BC_4$ with the projection of
 the identity diagram has no coherent realizing witness.
 \end{proof}
 
+Here witness-level reflection takes the $n$-truncation of each
+realization space. Ordinary reflection takes relative components of
+carriers and names. Its realization relation is the image of the map
+from the components of the total witness object to the product of
+those component objects (\cref{thm:asm-reflect,eq:asm-ordinary}).
+
 \begin{theorem}[Structure and ordinary recovery on diagram ports]
 \label{thm:search-asm-structure}
 Assemblies with the diagram PCA of \cref{thm:search-pca} have the
@@ -12161,8 +12484,12 @@ This proves pullback stability at the diagram port even when powering
 a cover of native assemblies fails to give a cover.
 
 \item \textbf{Construct the tagged sums and named numerals.}
-For coproducts use the two original tags coordinatewise. For a diagram-algebra assembly on each of $X,Y$, denote its
-witness family by $R,S$. With native tag maps $l,r$, the coproduct
+Let the diagram assemblies on $X,Y$ have witness families $R,S$ and
+name types $A_\sigma^L,A_\tau^L$, respectively. Prefix the native
+name encodings with the public markers $m_0,m_1$ of
+\cref{subsec:halt-reification} to form the tags $l(a)=m_0i_\sigma(a)$
+and $r(b)=m_1i_\tau(b)$.
+Using these tags coordinatewise, the coproduct
 on carrier $X\amalg Y$ has witnesses
 \[
  R_+(\mathrm{inl}\,x,v)=\sum_{a:A_\sigma^L}(l^L(a)=v)\times R(x,a),
@@ -12175,9 +12502,10 @@ $0$. At $L=0$ both name maps have target $V^0=1$ and their images
 coincide, while the two displayed witness formulas still give the
 copair lift on their respective carrier summands.
 
-For the natural numbers use the same carrier $\mathbb N$ and name
-$n$ by the constant diagram at the pure
-marker word $w_n$. Its path fibre is propositional since the loop
+Write $w_n=m_0^n$ for the word of $n$ copies of the first public
+marker, with $w_0=\epsilon$. For the natural numbers use carrier
+$\mathbb N$ and name $n$ by the constant diagram at $w_n$.
+Its path fibre is propositional since the loop
 space at $w_n$ is terminal, also after taking sections. Zero,
 successor, and the iterator on such names act coordinatewise;
 induction on $n$ gives the tracking lift for the unique ambient
@@ -12758,7 +13086,7 @@ The truncation universal property therefore extends the lift across
 the $n$-truncation of the source witness. Its existence descends
 from the cover.
 
-\item \textbf{Realize the image by its Čech nerve.} Form the \v Cech nerve of $j$ in assemblies. Its carrier is the
+\item \textbf{Realize the image by its \cech{} nerve.} Form the \v Cech nerve of $j$ in assemblies. Its carrier is the
 ambient \v Cech nerve by \eqref{eq:asm-pullback}. In $\mathcal C$
 effectiveness identifies maps out of $I$ with the space of compatible
 cones on this nerve \cite[Section~6.2.3]{HTT}. An ambient cone is
@@ -13325,9 +13653,12 @@ The regular functor $L$ induces
 $\overline L:\Wex\to\D_A$ by the universal property of exact
 completion. Preservation of finite limits preserves the iterated
 diagonal criterion for truncation, so it restricts to
-$\Whh\to\Hh_A$. The proper native image $M_G\into JBG$ of
-\cref{app:full-completion} becomes invertible because its path field
-$b=x$ becomes merely inhabited. In the $n=0$ example of
+$\Whh\to\Hh_A$. For a small discrete group $G$ let $b:*\to BG$ be
+the basepoint and write $M_G=\im_{\W_A}(Jb:J*\to JBG)$ for its
+image in the full-witness assembly category. The inclusion
+$M_G\into JBG$ becomes invertible because its path field $b=x$
+becomes merely inhabited. \Cref{app:full-completion} computes this
+image and shows when it is proper. In the $n=0$ example of
 \cref{ex:asm-sharp}, the comparison for an exponential already
 changes after support on bounded native objects. Regular Yoneda
 computes the native exponentials in each regular sheaf category
@@ -14525,7 +14856,7 @@ Thus composition and products force regularity and the strong-limit
 property for this cardinal prescription. The existence of the selected
 sequence is an external size principle.
 
-At the public binary specialization abbreviate $\Hh_A$ by $\Heff$.
+At the public binary specialization use the notation $\Heff$ for $\Hh_A$.
 For comparison with \cref{app:full-completion}, use
 $\mathcal A=\W_A$, $\mathcal A_{-1}=\A_A$,
 $\mathcal D=\Wex$ and $\mathcal D_{-1}=\D_A$ at that port.
@@ -15253,18 +15584,19 @@ the successive based pullbacks
 Here $v$ is the object atlas of the second nerve. Effectiveness gives
 both squares. The first endpoint query has two solutions. The second
 has solution space $BC_2$, whose base solution has a nonidentity
-automorphism named by $1:C_2$. In $\Heff$ take a working level
-containing the finite-hit family and these two based endpoint queries.
-The full-witness calculation for both endpoints is
-\cref{cor:full-boolean-predicates}. Its dominance contains $\Sigma_{\mathrm{hit}}$
-by \cref{prop:eff-generated-dominance} and contains $BC_2$ as a
-generator. A proposition has contractible loop space at every point,
-whereas the base loop space of $BC_2$ is the two-element group.
-Thus the full inclusion of \cref{prop:semidecidability-classifiers} is
-strict for this catalogue. Yet its $H$-semidecidable predicates are
-exactly the Rosolini-semidecidable ones. To prove this, a Rosolini
-proposition $P$ is overt for $\Sigma_{\mathrm{hit}}$: a sum of Rosolini
-propositions over $P$ is a Rosolini proposition by \cref{prop:eff-hit}.
+automorphism named by $1:C_2$.
+
+In the supported binary model $\Heff$, take a working level containing
+finite hit and both endpoint types $C_2$ and $BC_2$.
+\Cref{prop:eff-generated-dominance} gives the least dominance for this
+catalogue. It contains $\Sigma_{\mathrm{hit}}$ by finite hit and
+$BC_2$ as a generator. The base loop space of $BC_2$ is the
+two-element group. Since a proposition has contractible loop space
+at every point, the inclusion of $\Sigma_{\mathrm{hit}}$ in the full
+dominance of \cref{prop:semidecidability-classifiers} is strict.
+To compute its propositional part, first observe that a Rosolini
+proposition $P$ is overt for $\Sigma_{\mathrm{hit}}$ because a sum
+of Rosolini propositions over $P$ is Rosolini by \cref{prop:eff-hit}.
 For $C_2$ existential quantification is binary disjunction. Locally
 represent its two predicates by streams and take their pointwise Boolean
 or. A hit of this stream is equivalent to a hit of at least one input,
@@ -15273,6 +15605,16 @@ cover. For $BC_2$, any $p:BC_2\to\Sigma_{\mathrm{hit}}$ factors
 uniquely through $\tau_{\leq0}BC_2\simeq1$, since the target is a
 zero-type. Hence its existential is $p(*)$, also with parameters.
 This verifies \eqref{eq:semidecidability-overt} on every generator.
+Hence the $H$-semidecidable predicates of this supported dominance
+are exactly the Rosolini-semidecidable ones.
+
+In the full-witness binary model $\Whh$, the univalent display of
+\cref{thm:full-connected-dominance} represents the least dominance
+generated by finite hit and the connected endpoint $BC_2$. For the
+catalogue containing the discrete endpoint $C_2$ as well,
+\cref{cor:full-boolean-predicates} identifies the propositions common
+to every internal sum-closed candidate as exactly the Rosolini
+propositions.
 
 The same endpoint calculation can be iterated to produce a family
 at each finite height. We will use these families again to test the
@@ -16040,19 +16382,21 @@ and every external numerical function would be tracked.
 
 \subsection{The obstruction to unrestricted higher inductive types}
 \label{subsec:hott-sphere}
+For a site-small space $T$ let $JT$ be the assembly that assigns
+the same fixed program name to each point of $T$. In either exact
+completion write $D(T)=j(JT)$ for its image under the corresponding
+regular Yoneda functor.
+
 \begin{proposition}[The two-sphere test]\label{prop:real-sphere}
 At every represented program port in spaces, both $\Hh_A$ and $\Whh$
 lack the unrestricted homotopy $2$-sphere. In each model the span
-$1\leftarrow D(S^1)\to1$ has no pushout, where $D$ is the common-name
-presentation defined below.
+$1\leftarrow D(S^1)\to1$ has no pushout.
 \end{proposition}
 \begin{proof}
 \leavevmode
 \begin{enumerate}[proofsteps]
 \item \textbf{Compute mapping spaces into a common-name object.}
-In either exact completion put $\Gamma X=\Map(1,X)$ and let
-$D(T)=jJT$ be the native constant-name assembly on a site space $T$,
-using the corresponding Yoneda functor. On a native assembly $X$
+In either exact completion put $\Gamma X=\Map(1,X)$. On a native assembly $X$
 the map $\Gamma jX\to |X|$ includes the components admitting a
 tracker. At each carrier point the witness cover merely supplies
 a name and witness. A constant program at that name then tracks
@@ -17153,6 +17497,7 @@ to those maps. Hyland's effective topos has a truth classifier.
 
 \begin{thebibliography}{99}
 \raggedright
+\addtolength{\itemsep}{-1.5pt}
 
 \bibitem{SearchMoggi}
 E.~Moggi, \emph{Notions of computation and monads},
@@ -17517,6 +17862,12 @@ Section~3.
 G.~E.~Sacks, \emph{Higher Recursion Theory}, Perspectives in Logic,
 Cambridge University Press, 2017, Parts~A and~C.
 \href{https://doi.org/10.1017/9781316717301}{doi:10.1017/9781316717301}.
+
+\bibitem{GuiraudMalbos}
+Y.~Guiraud and P.~Malbos, \emph{Higher-dimensional normalisation
+strategies for acyclicity}, Advances in Mathematics
+\textbf{231}(3--4) (2012), 2294--2351.
+\href{https://doi.org/10.1016/j.aim.2012.05.010}{doi:10.1016/j.aim.2012.05.010}.
 
 \end{thebibliography}
 \end{document}
